@@ -37,7 +37,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
   if (!program || !content) notFound();
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-50">
+    <div className="min-h-screen text-neutral-50">
       <Nav />
 
       <main className="mx-auto max-w-3xl px-5 pb-24 pt-28 sm:px-6 sm:pt-32">
@@ -83,7 +83,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
           <h2 className="text-xl font-bold sm:text-2xl">What you get</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {content.inside.map((item) => (
-              <div key={item.title} className="rounded-2xl border border-neutral-800 bg-neutral-900 p-5">
+              <div key={item.title} className="rounded-3xl border border-neutral-800 bg-neutral-900 p-5">
                 <h3 className="font-semibold text-neutral-50">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-400">{item.body}</p>
               </div>
@@ -112,7 +112,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
         </section>
 
         {/* Price and the buy */}
-        <section className="mt-12 rounded-2xl border-2 border-accent bg-neutral-900 p-6 glow-sm sm:p-8">
+        <section className="mt-12 rounded-3xl border border-accent/50 bg-neutral-900 p-6 sm:p-8">
           <div className="flex flex-wrap items-baseline gap-2">
             <span className="text-3xl font-bold sm:text-4xl">${perSession(program)}</span>
             <span className="text-neutral-400">a session</span>

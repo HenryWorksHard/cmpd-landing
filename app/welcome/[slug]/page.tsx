@@ -49,7 +49,7 @@ export default async function WelcomePage({ params }: { params: Promise<{ slug: 
   if (!program || !content) notFound();
 
   return (
-    <div className="flex min-h-screen flex-col bg-neutral-950 text-neutral-50">
+    <div className="flex min-h-screen flex-col text-neutral-50">
       <nav className="border-b border-neutral-800">
         <div className="mx-auto flex h-16 max-w-3xl items-center px-5 sm:px-6">
           <Link href="/" className="flex h-11 items-center" aria-label="CMPD, home">
@@ -81,7 +81,7 @@ export default async function WelcomePage({ params }: { params: Promise<{ slug: 
           <h2 className="text-xl font-bold sm:text-2xl">What happens now</h2>
           <ol className="mt-5 space-y-4">
             {STEPS.map((s) => (
-              <li key={s.n} className="rounded-2xl border border-neutral-800 bg-neutral-900 p-5">
+              <li key={s.n} className="rounded-3xl border border-neutral-800 bg-neutral-900 p-5">
                 <p className="text-2xl font-bold gradient-text">{s.n}</p>
                 <h3 className="mt-2 font-semibold text-neutral-50">{s.t}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-400">{s.b}</p>
@@ -90,7 +90,7 @@ export default async function WelcomePage({ params }: { params: Promise<{ slug: 
           </ol>
         </section>
 
-        <div className="mt-10 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5">
+        <div className="mt-10 rounded-3xl border border-neutral-800 bg-neutral-900/60 p-5">
           <p className="text-sm leading-relaxed text-neutral-400">
             <span className="font-semibold text-neutral-50">
               {program.weeks} weeks, {sessionCount(program)} sessions.
@@ -103,13 +103,13 @@ export default async function WelcomePage({ params }: { params: Promise<{ slug: 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a
             href={LOGIN_URL}
-            className="rounded-md bg-accent px-7 py-3.5 text-center font-semibold text-neutral-950 transition-colors hover:bg-accent-light"
+            className="rounded-full bg-accent px-7 py-3.5 text-center font-semibold text-neutral-950 transition-colors hover:bg-accent-light"
           >
             Go to the app
           </a>
           <Link
             href="/"
-            className="rounded-md border border-neutral-700 px-7 py-3.5 text-center font-medium text-neutral-50 transition-all hover:border-accent hover:bg-neutral-900"
+            className="rounded-full bg-white/10 px-7 py-3.5 text-center font-semibold text-neutral-50 transition-colors hover:bg-white/15"
           >
             Back to the site
           </Link>

@@ -37,7 +37,7 @@ export default function Media({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 ${ratio} ${className}`}
+      className={`relative overflow-hidden rounded-3xl border border-neutral-800 bg-neutral-900 ${ratio} ${className}`}
     >
       {kind === "video" ? (
         <video

@@ -33,9 +33,10 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-neutral-800 bg-neutral-950/80 backdrop-blur-xl">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-3">
+    <nav className="fixed inset-x-0 top-3 z-50 sm:top-5">
+      {/* The app's floating glass capsule */}
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        <div className="flex h-[60px] items-center justify-between gap-3 rounded-full bg-neutral-950/55 pl-5 pr-2 ring-1 ring-inset ring-white/[0.08] backdrop-blur-2xl sm:h-[68px] sm:pl-7">
           <Link href="/" className="flex h-11 shrink-0 items-center" aria-label="CMPD, home">
             <Image
               src="/logo.png"
@@ -43,7 +44,7 @@ export default function Nav() {
               width={1132}
               height={392}
               sizes="130px"
-              className="h-7 w-auto sm:h-8"
+              className="h-[22px] w-auto sm:h-[26px]"
               priority
             />
           </Link>
@@ -60,16 +61,16 @@ export default function Nav() {
             ))}
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-4">
+          <div className="flex items-center gap-2">
             <a
               href={LOGIN_URL}
-              className="hidden text-sm font-medium text-neutral-400 transition-colors hover:text-neutral-50 sm:block"
+              className="hidden h-11 items-center rounded-full bg-white/10 px-5 text-sm font-semibold text-neutral-50 transition-colors hover:bg-white/15 sm:inline-flex"
             >
-              Sign In
+              Sign in
             </a>
             <Link
               href="/quiz"
-              className="inline-flex h-11 items-center rounded-md bg-accent px-4 text-sm font-semibold text-neutral-950 transition-colors hover:bg-accent-light sm:px-5"
+              className="inline-flex h-11 items-center rounded-full bg-accent px-4 text-sm font-semibold text-neutral-950 transition-colors hover:bg-accent-light sm:px-5"
             >
               Find your program
             </Link>
@@ -81,7 +82,7 @@ export default function Nav() {
                 e.stopPropagation();
                 setOpen((v) => !v);
               }}
-              className="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-neutral-700 text-neutral-200 transition-colors hover:border-accent lg:hidden"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-neutral-100 transition-colors hover:bg-white/15 lg:hidden"
             >
               <span className="sr-only">Menu</span>
               <span aria-hidden className="flex flex-col gap-[5px]">
@@ -99,26 +100,24 @@ export default function Nav() {
       </div>
 
       {open && (
-        <div
-          className="border-t border-neutral-800 bg-neutral-950 lg:hidden"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div className="mx-auto max-w-7xl px-4 py-2 sm:px-6">
+        <div className="mx-auto mt-2 max-w-7xl px-3 sm:px-6 lg:hidden" onClick={(e) => e.stopPropagation()}>
+          {/* The app's sheet */}
+          <div className="rounded-[28px] bg-[rgba(24,24,24,0.94)] p-2 ring-1 ring-inset ring-white/[0.08] backdrop-blur-2xl">
             {NAV_LINKS.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-md px-3 py-3.5 text-base font-medium text-neutral-300 transition-colors hover:bg-neutral-900 hover:text-neutral-50"
+                className="block rounded-full px-5 py-3.5 text-base font-medium text-neutral-200 transition-colors hover:bg-white/10 hover:text-neutral-50"
               >
                 {l.label}
               </Link>
             ))}
             <a
               href={LOGIN_URL}
-              className="block rounded-md px-3 py-3.5 text-base font-medium text-neutral-300 transition-colors hover:bg-neutral-900 hover:text-neutral-50"
+              className="block rounded-full px-5 py-3.5 text-base font-medium text-neutral-200 transition-colors hover:bg-white/10 hover:text-neutral-50"
             >
-              Sign In
+              Sign in
             </a>
           </div>
         </div>
