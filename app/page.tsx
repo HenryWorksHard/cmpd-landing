@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { programs, perSession } from "./programs";
-import { NAV_LINKS, LOGIN_URL, CUSTOM_URL, MEDICAL_DISCLAIMER } from "./site";
+import { NAV_LINKS, LOGIN_URL, APP_STORE_URL, CUSTOM_URL, MEDICAL_DISCLAIMER } from "./site";
 import Nav from "./_components/Nav";
 import PhoneFan from "./_components/PhoneFan";
 
@@ -233,6 +233,9 @@ export default function LandingPage() {
               <Link href="/privacy" className="text-neutral-400 transition-colors hover:text-neutral-50">
                 Privacy
               </Link>
+              <a href={APP_STORE_URL} className="text-neutral-400 transition-colors hover:text-neutral-50">
+                iPhone app
+              </a>
               <a href={LOGIN_URL} className="text-neutral-400 transition-colors hover:text-neutral-50">
                 Sign in
               </a>

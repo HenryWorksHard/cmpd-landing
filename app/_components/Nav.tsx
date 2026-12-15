@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { NAV_LINKS, LOGIN_URL } from "../site";
+import { NAV_LINKS, LOGIN_URL, APP_STORE_URL } from "../site";
 
 /**
  * The header.
@@ -118,6 +118,12 @@ export default function Nav() {
               className="block rounded-full px-5 py-3.5 text-base font-medium text-neutral-200 transition-colors hover:bg-white/10 hover:text-neutral-50"
             >
               Sign in
+            </a>
+            <a
+              href={APP_STORE_URL}
+              className="block rounded-full px-5 py-3.5 text-base font-medium text-neutral-200 transition-colors hover:bg-white/10 hover:text-neutral-50"
+            >
+              Get the iPhone app
             </a>
           </div>
         </div>

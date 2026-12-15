@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 import Media from '../../_components/Media';
 import { programs, getProgram, sessionCount } from '../../programs';
 import { contentFor } from '../../program-content';
-import { LOGIN_URL, MEDICAL_DISCLAIMER } from '../../site';
+import { APP_STORE_URL, LOGIN_URL, MEDICAL_DISCLAIMER } from '../../site';
 
 // Where Stripe sends someone after they pay, one page per program.
 //
@@ -102,10 +102,16 @@ export default async function WelcomePage({ params }: { params: Promise<{ slug: 
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a
-            href={LOGIN_URL}
+            href={APP_STORE_URL}
             className="rounded-full bg-accent px-7 py-3.5 text-center font-semibold text-neutral-950 transition-colors hover:bg-accent-light"
           >
-            Go to the app
+            Get the iPhone app
+          </a>
+          <a
+            href={LOGIN_URL}
+            className="rounded-full bg-white/10 px-7 py-3.5 text-center font-semibold text-neutral-50 transition-colors hover:bg-white/15"
+          >
+            Sign in on the web
           </a>
           <Link
             href="/"
