@@ -13,7 +13,7 @@
 // Kept here rather than inline in JSX so the same text can be rendered in the
 // app as well without the two drifting apart.
 
-export const LAST_UPDATED = '3 November 2026';
+export const LAST_UPDATED = '19 December 2026';
 
 export type Section = { heading: string; body: string[]; list?: string[] };
 
@@ -42,6 +42,7 @@ export const POLICY: Section[] = [
       'Health information: the area of your body affected, how long you have had the problem, how it began, pain ratings, what makes it better and worse, your diagnosis and who gave it to you, prior surgery, fractures and major injuries, relevant medical conditions, and your answers to our screening questions.',
       'Clinical documents you choose to send us: scan and imaging reports, specialist letters, physiotherapy notes, surgical reports. You are never required to send these. We ask for them only when they would change the program.',
       'Training data: the sessions you complete, the weights and repetitions you log, your goals, and any progress photographs you choose to upload.',
+      'Nutrition data: the meals you log in the app, that is the meal name and its calories, protein, carbs and fat. If you use meal estimates, the meal photo and anything you type about the meal are used once to make the estimate, and we do not keep them.',
       'Account and technical data: your login details, the times you use the app, the device and browser you use, and your IP address.',
       'Payment data: what you bought and when. Card numbers are entered directly into Stripe and never reach us or our systems.',
     ],
@@ -89,10 +90,11 @@ export const POLICY: Section[] = [
       'We use a small number of service providers to run CMPD. They process information on our behalf, under contract, and may not use it for their own purposes:',
     ],
     list: [
-      'Supabase — the database and file storage holding your account, your program, your training history and any documents you upload.',
-      'Vercel — hosting for the website and the app.',
-      'Stripe — payment processing. Stripe handles your card details directly; we only ever see the fact and amount of a payment.',
-      'Resend — the service that sends our emails, such as your password link and program notifications.',
+      'Supabase: the database and file storage holding your account, your program, your training history and any documents you upload.',
+      'Vercel: hosting for the website and the app.',
+      'Stripe: payment processing. Stripe handles your card details directly; we only ever see the fact and amount of a payment.',
+      'Resend: the service that sends our emails, such as your password link and program notifications.',
+      'Anthropic: the company behind the Claude AI model, used for meal estimates in the app. Estimates are optional. If you turn them on, each meal photo, anything you type about the meal and the time of day you log it are sent to Anthropic to estimate the calories and macros. We do not keep the photo or the text, and Anthropic handles them under its commercial terms for API customers. The app asks your permission before the first estimate, and you can turn it off at any time on the Nutrition screen.',
     ],
   },
   {
