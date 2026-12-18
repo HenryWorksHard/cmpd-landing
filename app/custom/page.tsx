@@ -102,7 +102,7 @@ export default function CustomPage() {
   }
 
   function pill(on: boolean) {
-    return `min-h-[48px] rounded-xl border px-5 py-3 text-sm text-left transition-all active:scale-[0.97] ${
+    return `min-h-[48px] rounded-full border px-5 py-3 text-sm text-left transition-all active:scale-[0.97] ${
       on
         ? 'border-accent bg-accent text-neutral-950 font-semibold'
         : 'border-neutral-800 bg-neutral-900 text-neutral-200 hover:border-accent/60'
@@ -175,7 +175,7 @@ export default function CustomPage() {
                     role="radio"
                     aria-checked={v === n}
                     onClick={() => set(f.name, n)}
-                    className={`h-12 min-w-[48px] rounded-xl border text-base tabular-nums transition-all active:scale-[0.94] ${
+                    className={`h-12 min-w-[48px] rounded-full border text-base tabular-nums transition-all active:scale-[0.94] ${
                       v === n
                         ? 'border-accent bg-accent font-semibold text-neutral-950'
                         : 'border-neutral-800 bg-neutral-900 text-neutral-200 hover:border-accent/60'
@@ -222,7 +222,7 @@ export default function CustomPage() {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-50">
+    <div className="min-h-screen text-neutral-50">
       <Nav />
 
       <main className="mx-auto max-w-3xl px-5 pb-24 pt-28 sm:px-6 sm:pt-32">
@@ -242,7 +242,7 @@ export default function CustomPage() {
 
         <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }} className="mt-10 grid gap-4 sm:grid-cols-3">
           {steps.map((s) => (
-            <div key={s.n} className="rounded-2xl border border-neutral-800 bg-neutral-900 p-5">
+            <div key={s.n} className="rounded-3xl border border-neutral-800 bg-neutral-900 p-5">
               <p className="text-2xl font-bold gradient-text">{s.n}</p>
               <h2 className="mt-2 font-semibold text-neutral-50">{s.t}</h2>
               <p className="mt-2 text-sm leading-relaxed text-neutral-400">{s.b}</p>
@@ -251,7 +251,7 @@ export default function CustomPage() {
         </motion.div>
 
         {sent ? (
-          <div className="mt-12 rounded-2xl border-2 border-accent bg-neutral-900 p-7 glow-sm sm:p-9">
+          <div className="mt-12 rounded-3xl border border-accent/50 bg-neutral-900 p-7 sm:p-9">
             <h2 className="text-2xl font-bold sm:text-3xl">Sent.</h2>
             <p className="mt-4 leading-relaxed text-neutral-300">
               Eddy reads these himself, so it will not be instant. Expect to hear back within
@@ -263,7 +263,7 @@ export default function CustomPage() {
             </p>
             <Link
               href="/"
-              className="mt-7 inline-block rounded-md bg-accent px-7 py-3.5 font-semibold text-neutral-950 transition-colors hover:bg-accent-light"
+              className="mt-7 inline-block rounded-full bg-accent px-7 py-3.5 font-semibold text-neutral-950 transition-colors hover:bg-accent-light"
             >
               Back to the site
             </Link>
@@ -286,7 +286,7 @@ export default function CustomPage() {
                     should know what that means while they are still looking
                     at the question. */}
                 {section.id === 'screening' && flags.length > 0 && (
-                  <div className="mb-12 rounded-2xl border-2 border-accent bg-neutral-900 p-6">
+                  <div className="mb-12 rounded-3xl border border-accent/50 bg-neutral-900 p-6">
                     <p className="font-semibold text-neutral-50">See a doctor before you do anything else.</p>
                     <p className="mt-2 text-sm leading-relaxed text-neutral-400">
                       You have answered yes to{' '}
@@ -304,7 +304,7 @@ export default function CustomPage() {
               <button
                 type="submit"
                 disabled={sending}
-                className="rounded-md bg-accent px-8 py-4 font-semibold text-neutral-950 transition-colors hover:bg-accent-light disabled:opacity-60"
+                className="rounded-full bg-accent px-8 py-4 font-semibold text-neutral-950 transition-colors hover:bg-accent-light disabled:opacity-60"
               >
                 {sending ? 'Sending' : 'Submit intake form'}
               </button>

@@ -128,7 +128,7 @@ export default function QuizPage() {
   const needsIndividual = answers.duration === 'injury' || answers.cleared !== 'yes';
 
   return (
-    <div className="flex min-h-screen flex-col bg-neutral-950 text-neutral-50">
+    <div className="flex min-h-screen flex-col text-neutral-50">
       {/* Nav */}
       <nav className="border-b border-neutral-800">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5 sm:px-6">
@@ -183,7 +183,7 @@ export default function QuizPage() {
                     <button
                       key={opt.value}
                       onClick={() => choose(opt.value)}
-                      className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-5 py-4 text-left font-medium transition-all hover:border-accent hover:bg-neutral-900/60 active:scale-[0.99]"
+                      className="w-full rounded-[20px] border border-neutral-800 bg-neutral-900 px-5 py-4 text-left font-medium transition-all hover:border-accent/60 hover:bg-white/10 active:scale-[0.99]"
                     >
                       {opt.label}
                     </button>
@@ -210,7 +210,7 @@ export default function QuizPage() {
                   Based on your answers, this is the program for that area.
                 </p>
 
-                <div className="mt-8 rounded-2xl border-2 border-accent bg-neutral-900 p-6 text-left glow-sm">
+                <div className="mt-8 rounded-3xl border border-accent/50 bg-neutral-900 p-6 text-left">
                   <span className="text-xs font-medium uppercase tracking-wider text-accent">{recommended.area}</span>
                   <h2 className="mt-2 text-xl font-semibold">{recommended.name}</h2>
                   <p className="mt-2 text-sm text-neutral-400">{recommended.blurb}</p>
@@ -233,14 +233,14 @@ export default function QuizPage() {
                   </div>
                   <Link
                     href={`/program/${recommended.id}`}
-                    className="mt-6 block w-full rounded-md bg-accent py-3.5 text-center font-semibold text-neutral-950 transition-colors hover:bg-accent-light"
+                    className="mt-6 block w-full rounded-full bg-accent py-3.5 text-center font-semibold text-neutral-950 transition-colors hover:bg-accent-light"
                   >
                     See the full program
                   </Link>
                 </div>
 
                 {needsIndividual && (
-                  <div className="mt-5 rounded-2xl border border-neutral-700 bg-neutral-900/60 p-6 text-left">
+                  <div className="mt-5 rounded-3xl border border-neutral-800 bg-neutral-900 p-6 text-left">
                     <p className="font-semibold text-neutral-50">This one might need to be written for you.</p>
                     <p className="mt-2 text-sm leading-relaxed text-neutral-400">
                       {answers.duration === 'injury'
@@ -249,7 +249,7 @@ export default function QuizPage() {
                     </p>
                     <Link
                       href={CUSTOM_URL}
-                      className="mt-5 block w-full rounded-md border border-accent py-3.5 text-center font-semibold text-accent transition-colors hover:bg-accent hover:text-neutral-950"
+                      className="mt-5 block w-full rounded-full border border-accent py-3.5 text-center font-semibold text-accent transition-colors hover:bg-accent hover:text-neutral-950"
                     >
                       Get a custom program
                     </Link>

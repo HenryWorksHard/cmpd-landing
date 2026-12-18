@@ -13,7 +13,7 @@ export const metadata = { title: 'CMPD | Payment received' };
 
 export default function WelcomePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-neutral-950 text-neutral-50">
+    <div className="flex min-h-screen flex-col text-neutral-50">
       <nav className="border-b border-neutral-800">
         <div className="mx-auto flex h-16 max-w-3xl items-center px-5 sm:px-6">
           <Link href="/" className="flex h-11 items-center" aria-label="CMPD, home">
@@ -30,7 +30,7 @@ export default function WelcomePage() {
           You are in. <span className="gradient-text">Check your email.</span>
         </h1>
 
-        <div className="mt-8 rounded-2xl border border-neutral-800 bg-neutral-900 p-6">
+        <div className="mt-8 rounded-3xl border border-neutral-800 bg-neutral-900 p-6">
           <p className="leading-relaxed text-neutral-300">
             We have sent you a link to set your password. Open it and your program is
             waiting in the CMPD app.
@@ -51,13 +51,13 @@ export default function WelcomePage() {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a
             href={LOGIN_URL}
-            className="rounded-md bg-accent px-7 py-3.5 text-center font-semibold text-neutral-950 transition-colors hover:bg-accent-light"
+            className="rounded-full bg-accent px-7 py-3.5 text-center font-semibold text-neutral-950 transition-colors hover:bg-accent-light"
           >
             Go to the app
           </a>
           <Link
             href="/"
-            className="rounded-md border border-neutral-700 px-7 py-3.5 text-center font-medium text-neutral-50 transition-all hover:border-accent hover:bg-neutral-900"
+            className="rounded-full bg-white/10 px-7 py-3.5 text-center font-semibold text-neutral-50 transition-colors hover:bg-white/15"
           >
             Back to the site
           </Link>

@@ -32,7 +32,7 @@ export default function BuyButton({ slug }: { slug: string }) {
       <button
         onClick={buy}
         disabled={busy}
-        className="mt-6 block w-full rounded-md bg-accent py-4 text-center text-lg font-bold text-neutral-950 transition-colors hover:bg-accent-light disabled:opacity-60"
+        className="mt-6 block w-full rounded-full bg-accent py-4 text-center text-lg font-bold text-neutral-950 transition-colors hover:bg-accent-light disabled:opacity-60"
       >
         {busy ? 'Taking you to checkout' : 'Get this program'}
       </button>

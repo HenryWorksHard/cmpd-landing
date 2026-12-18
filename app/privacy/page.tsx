@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-50">
+    <div className="min-h-screen text-neutral-50">
       <nav className="border-b border-neutral-800">
         <div className="mx-auto flex h-16 max-w-3xl items-center px-5 sm:px-6">
           <Link href="/" className="flex h-11 items-center" aria-label="CMPD, home">

@@ -1,348 +1,224 @@
-'use client';
+import Link from "next/link";
+import Image from "next/image";
+import { programs, perSession } from "./programs";
+import { NAV_LINKS, LOGIN_URL, APP_STORE_URL, CUSTOM_URL, MEDICAL_DISCLAIMER } from "./site";
+import Nav from "./_components/Nav";
+import PhoneFan from "./_components/PhoneFan";
 
-import Link from 'next/link';
-import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { programs } from './programs';
-import { NAV_LINKS, LOGIN_URL, CUSTOM_URL, MEDICAL_DISCLAIMER } from './site';
-import Nav from './_components/Nav';
-import Media from './_components/Media';
-import Counter from './_components/Counter';
-import { useMediaExists } from './_components/useMediaExists';
-
+// The home page, in the CMPD app's Aurora look (chosen Dec 2026, "centre
+// stage"). Ships with the 1.1 app: the phones are 1.1 screens.
+//
 // Two paths, and the page exists to sort people into the right one.
-//
-//   Ongoing strength for an area is generalisable, so it is a product.
-//   Quiz, program, the app.
-//
-//   An actual injury is not, so it is not a product. Intake form, Eddy reads
+//   Ongoing strength for an area is generalisable, so it is a product:
+//   quiz, program, the app.
+//   An actual injury is not, so it is not a product: intake form, Eddy reads
 //   it, a call, a program written for that person.
 //
-// Kept deliberately short. Everything here earns its place or goes: there is
-// no FAQ, no feature tour and no section that only exists to fill the scroll.
-//
-// ARTWORK. Four slots, every one silent until its file exists. Nothing is
-// drawn and nothing is reserved, and the sections that change shape without
-// their artwork lay themselves out the other way. Drop a file into
-// public/media and it appears, with nothing to deploy beyond the commit:
-//   /media/hero.mp4 + /media/hero.jpg   hero, wide
-//   /media/app.mp4                      vertical screen recording of the app
-//   /media/coach.jpg                    Eddy, 4:3 landscape
-//   /media/training.jpg                 closing band, wide
-// Once /media/hero.mp4 exists, add `priority` to the hero Media so it skips
-// the existence check and starts loading immediately.
-//
-// Nothing here is placeholder copy. Still to add: Eddy's qualification in
-// "Why it works" (see the note there), and real prices in ./programs.ts.
+// The quiz is the only way to a program, a price and a purchase, so the
+// program cards here are deliberately not links.
 
-const fadeUp = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-60px' },
-};
+const rates = Array.from(new Set(programs.map(perSession)));
+const rateLine = `${rates.length === 1 ? "" : "From "}$${Math.min(...rates.map(Number)).toFixed(2)} a session`;
+
+const moments = [
+  {
+    when: "Before the gym",
+    title: "Today's session, ready to go",
+    body: "Open the app and the session is already there. Nothing to plan.",
+    src: "/media/app/today.png",
+    shift: "-15%",
+  },
+  {
+    when: "In the gym",
+    title: "Log each set as you go",
+    body: "Weight and reps in two taps, with last week's numbers right next to them.",
+    src: "/media/app/logging.png",
+    shift: "-32%",
+  },
+  {
+    when: "Over the weeks",
+    title: "Watch it add up",
+    body: "Your best lifts and weekly volume, on record, so you can see it coming back.",
+    src: "/media/app/progress.png",
+    shift: "-45%",
+  },
+];
 
 const steps = [
   {
-    n: '01',
-    title: 'Select your area',
-    body: 'Three questions: the area, how long it has been an issue, and whether you have been cleared to train.',
+    title: "Select your area",
+    body: "Three questions: the area, how long it has been an issue, and whether you have been cleared to train.",
   },
   {
-    n: '02',
-    title: 'Get matched with your suited program',
-    body: 'No guesswork. It is constructed to best practice for your presentation and the point you are starting from.',
+    title: "Get matched",
+    body: "Your program, built to best practice for the point you are starting from.",
   },
   {
-    n: '03',
-    title: 'Start training and logging through the app',
-    body: 'Every exercise on video, every set logged as you go, and the week in front of you already decided.',
+    title: "Train in the app",
+    body: "Every session planned and every set logged as you go.",
   },
 ];
 
-// `n` counts up the first time the row is seen; the rest is plain type.
-const proofPoints: { n?: number; value: string; label: string }[] = [
-  { n: 6, value: 'programs', label: 'One per area' },
-  { value: 'Gym-based', label: 'Barbells, machines, cables' },
-  { value: 'In the app', label: 'Every set logged as you train' },
-];
+function Check() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4 text-accent" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  );
+}
 
 export default function LandingPage() {
-  // Read here rather than inside each slot, because these sections lay
-  // themselves out differently with and without their artwork.
-  const heroArt = useMediaExists('/media/hero.mp4');
-  const coachArt = useMediaExists('/media/coach.jpg');
-  const closingArt = useMediaExists('/media/training.jpg');
-
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-50">
+    <div className="min-h-screen text-neutral-50">
       <Nav />
 
-      {/* Hero */}
-      <section className="relative flex min-h-[88svh] items-center justify-center overflow-hidden pt-16 sm:min-h-screen">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(250,204,21,0.12),transparent)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#18181b_1px,transparent_1px),linear-gradient(to_bottom,#18181b_1px,transparent_1px)] bg-[size:3rem_3rem] sm:bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-
-        <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <div className="mx-auto max-w-4xl text-center">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-[2.1rem] font-bold leading-[1.08] tracking-tight text-neutral-50 sm:text-5xl md:text-6xl lg:text-7xl"
+      {/* Hero: the headline, the two paths, and the app itself */}
+      <section className="pt-32 text-center sm:pt-40">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <h1 className="mx-auto max-w-[9em] text-[2.75rem] font-bold leading-[1.03] tracking-[-0.03em] sm:text-7xl lg:text-[5.25rem]">
+            Strength where you need it
+          </h1>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg">
+            One program per area, planned week by week and delivered through the CMPD app. Open it,
+            start the session, log every set.
+          </p>
+          <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <Link
+              href="/quiz"
+              className="inline-flex h-14 items-center justify-center rounded-full bg-accent px-8 font-semibold text-neutral-950 transition-colors hover:bg-accent-light"
             >
-              Strength where you need it.{' '}
-              <span className="gradient-text">Train the weak link.</span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg md:text-xl"
+              Find your program
+            </Link>
+            {/* Up here on purpose: someone carrying a real injury should not
+                read the whole page to find out this is not what they need. */}
+            <Link
+              href={CUSTOM_URL}
+              className="inline-flex h-14 items-center justify-center rounded-full bg-white/10 px-8 font-semibold text-neutral-50 ring-1 ring-inset ring-white/[0.08] transition-colors hover:bg-white/15"
             >
-              General strength programs targeting your area in need. All delivered
-              through CMPD.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4"
-            >
-              <Link
-                href="/quiz"
-                className="rounded-md bg-accent px-8 py-3.5 text-center font-semibold text-neutral-950 transition-colors hover:bg-accent-light glow-sm"
-              >
-                Find your program
-              </Link>
-              {/* The individual path, deliberately at the top: someone carrying
-                  a real injury should not read the whole page to find out this
-                  is not what they need. */}
-              <Link
-                href={CUSTOM_URL}
-                className="rounded-md border border-neutral-700 px-8 py-3.5 text-center font-medium text-neutral-50 transition-all hover:border-accent hover:bg-neutral-900"
-              >
-                Injured? Get a custom program
-              </Link>
-            </motion.div>
+              Injured? Get a custom program
+            </Link>
           </div>
+          <div className="mt-5 flex flex-col items-center justify-center gap-2 text-sm text-neutral-400 sm:flex-row sm:gap-6">
+            <span className="inline-flex items-center gap-2">
+              <Check />
+              Paid once, no subscription
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Check />
+              {rateLine}
+            </span>
+          </div>
+        </div>
+        <PhoneFan />
+      </section>
 
-          {/* Proof points */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="mt-16 lg:mt-24"
-          >
-            <div className="grid grid-cols-1 gap-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6 backdrop-blur-sm sm:grid-cols-3 sm:gap-8 sm:p-8 lg:gap-12">
-              {proofPoints.map((p) => (
-                <div key={p.value} className="text-center">
-                  <p className="text-lg font-bold tabular-nums gradient-text sm:text-2xl">
-                    {p.n !== undefined && <Counter to={p.n} />} {p.value}
-                  </p>
-                  <p className="mt-2 text-xs text-neutral-400 sm:text-sm">{p.label}</p>
+      {/* What you get once you buy */}
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="mb-10 max-w-2xl sm:mx-auto sm:mb-12 sm:text-center">
+            <h2 className="text-3xl font-bold tracking-[-0.03em] sm:text-5xl">Every session, start to finish</h2>
+            <p className="mt-4 text-base text-neutral-400 sm:text-lg">
+              This is what you get once you buy. Your program, in the app, ready when you are.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {moments.map((m) => (
+              <div key={m.when} className="overflow-hidden rounded-[28px] bg-neutral-900 ring-1 ring-inset ring-white/[0.05]">
+                <div className="relative aspect-[1/0.83] overflow-hidden [mask-image:linear-gradient(#000_80%,transparent)]">
+                  <Image
+                    src={m.src}
+                    alt=""
+                    width={1000}
+                    height={2172}
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    className="w-full"
+                    style={{ transform: `translateY(${m.shift})` }}
+                  />
                 </div>
-              ))}
-            </div>
-          </motion.div>
+                <div className="px-7 pb-8 pt-1.5">
+                  <span className="text-sm font-medium text-accent">{m.when}</span>
+                  <h3 className="mt-1.5 text-xl font-semibold tracking-[-0.02em]">{m.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-neutral-400">{m.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Hero artwork. Renders nothing at all until /media/hero.mp4 exists. */}
-      {heroArt && (
-        <section className="mx-auto max-w-7xl px-5 pb-4 sm:px-6 lg:px-8">
-          <motion.div {...fadeUp} transition={{ duration: 0.6 }}>
-            <Media
-              src="/media/hero.mp4"
-              kind="video"
-              poster="/media/hero.jpg"
-              label="Training at CMPD"
-              ratio="aspect-[4/3] sm:aspect-[16/7]"
-            />
-          </motion.div>
-        </section>
-      )}
-
-      {/* How it works */}
-      <section id="how" className="bg-neutral-900 py-20 sm:py-24 lg:py-32">
+      {/* How it works: a real sequence, so it is numbered */}
+      <section id="how" className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
-            <span className="text-xs font-medium uppercase tracking-wider text-accent sm:text-sm">How it works</span>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-neutral-50 sm:text-4xl lg:text-5xl">
-              From weak to strong in three steps
-            </h2>
-          </motion.div>
+          <h2 className="mb-8 text-3xl font-bold tracking-[-0.03em] sm:mb-10 sm:text-5xl">How it works</h2>
+          <div className="grid gap-7 md:grid-cols-3 md:gap-0">
+            {steps.map((s, i) => (
+              <div key={s.title} className={`md:px-9 ${i === 0 ? "md:pl-0" : "md:border-l md:border-neutral-800"}`}>
+                <div className="mb-4 grid h-8 w-8 place-items-center rounded-full bg-accent font-heading text-[15px] font-bold text-neutral-950">
+                  {i + 1}
+                </div>
+                <h3 className="text-xl font-semibold tracking-[-0.02em]">{s.title}</h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-neutral-400">{s.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {steps.map((step, index) => (
-              <motion.div
-                key={step.n}
-                {...fadeUp}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="rounded-2xl border border-neutral-800 bg-neutral-950 p-6 sm:p-8"
-              >
-                <p className="text-4xl font-bold gradient-text">{step.n}</p>
-                <h3 className="mt-4 text-lg font-semibold text-neutral-50 sm:text-xl">{step.title}</h3>
-                <p className="mt-2 leading-relaxed text-neutral-400">{step.body}</p>
-              </motion.div>
+      {/* What we cover. Informational only: the quiz is the single way in. */}
+      <section id="programs" className="py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-col gap-2 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="text-3xl font-bold tracking-[-0.03em] sm:text-5xl">Six programs, one area each</h2>
+            <p className="text-sm text-neutral-400">The quiz picks yours and shows the price.</p>
+          </div>
+          <div className="grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+            {programs.map((p) => (
+              <div key={p.id} className="rounded-3xl bg-neutral-900 p-6 ring-1 ring-inset ring-white/[0.05] sm:p-7">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-medium text-accent">{p.area}</span>
+                  <span className="rounded-full bg-white/10 px-3 py-1 text-[13px]">{p.weeks} weeks</span>
+                </div>
+                <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em]">{p.name}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-neutral-400">{p.blurb}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* The two paths. The distinction the whole site turns on. */}
-      <section className="py-20 sm:py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <motion.div {...fadeUp} transition={{ duration: 0.6 }}>
-              <span className="text-xs font-medium uppercase tracking-wider text-accent sm:text-sm">Which one are you</span>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-neutral-50 sm:text-4xl lg:text-5xl">
-                Staying strong can be generalised.{' '}
-                <span className="gradient-text">An injury cannot.</span>
-              </h2>
-            </motion.div>
-            <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.1 }}>
-              <p className="text-base leading-relaxed text-neutral-300 sm:text-lg">
-                Keeping a shoulder, a back or a knee strong is close enough to the same work
-                for most people. That is what these programs are.
-              </p>
-              <p className="mt-4 leading-relaxed text-neutral-400">
-                An injury is a different question. What you can load now, what has to wait.
-                That one gets written for you after a call, and it starts with the form.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
-                <Link
-                  href={CUSTOM_URL}
-                  className="rounded-md bg-accent px-7 py-3.5 text-center font-semibold text-neutral-950 transition-colors hover:bg-accent-light"
-                >
-                  Get a custom program
-                </Link>
-                <Link
-                  href="/quiz"
-                  className="rounded-md border border-neutral-700 px-7 py-3.5 text-center font-medium text-neutral-50 transition-all hover:border-accent hover:bg-neutral-900"
-                >
-                  Find your program
-                </Link>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* What we cover. Informational only: no prices and no buy buttons here,
-          because the quiz is the single path to a program, price and purchase. */}
-      <section id="programs" className="relative overflow-hidden bg-neutral-900 py-20 sm:py-24 lg:py-32">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_50%_50%,rgba(250,204,21,0.06),transparent)]" />
-
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
-            <span className="text-xs font-medium uppercase tracking-wider text-accent sm:text-sm">What we cover</span>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-neutral-50 sm:text-4xl lg:text-5xl">
-              A program for the area you want strong
-            </h2>
-            <p className="mt-4 text-base text-neutral-400 sm:text-lg">
-              Six programs, one area each. The quiz picks yours.
+      <section className="pb-24 pt-8 sm:pb-32">
+        <div className="mx-auto grid max-w-7xl gap-4 px-5 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8">
+          <div className="flex flex-col rounded-[30px] bg-accent p-8 text-neutral-950 sm:p-11">
+            <h2 className="text-3xl font-bold tracking-[-0.03em] sm:text-[2.5rem]">Want an area strong?</h2>
+            <p className="mt-3.5 flex-1 text-base leading-relaxed text-black/65 sm:text-lg">
+              Staying strong is close enough to the same work for most people. Three questions and you
+              have your program.
             </p>
-          </motion.div>
-
-          {/* Deliberately not links. These say what is covered; they are not a
-              menu. The quiz is the only way to a program, a price and a
-              purchase, so there is exactly one way in from this page. */}
-          <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {programs.map((program, index) => (
-              <motion.div
-                key={program.id}
-                {...fadeUp}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="flex h-full flex-col rounded-2xl border border-neutral-800 bg-neutral-950 p-6"
-              >
-                <span className="text-xs font-medium uppercase tracking-wider text-accent">{program.area}</span>
-                <h3 className="mt-2 text-lg font-semibold text-neutral-50 sm:text-xl">{program.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-400">{program.blurb}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center sm:mt-14">
             <Link
               href="/quiz"
-              className="inline-block rounded-md bg-accent px-8 py-3.5 font-semibold text-neutral-950 transition-colors hover:bg-accent-light glow-sm"
+              className="mt-8 inline-flex h-14 items-center justify-center self-stretch rounded-full bg-black px-8 font-semibold text-accent transition-opacity hover:opacity-90 sm:self-start"
             >
               Find your program
             </Link>
-            <p className="mt-4 text-sm text-neutral-500">Takes about a minute. Three questions.</p>
           </div>
-        </div>
-      </section>
-
-      {/* Why it works */}
-      <section className="py-20 sm:py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className={`grid items-center gap-10 lg:gap-16 ${coachArt ? 'lg:grid-cols-2' : 'mx-auto max-w-2xl text-center'}`}>
-            {coachArt && (
-              <motion.div {...fadeUp} transition={{ duration: 0.6 }}>
-                <Media src="/media/coach.jpg" ratio="aspect-[4/3]" label="Eddy, coaching" />
-              </motion.div>
-            )}
-            <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.1 }}>
-              <span className="text-xs font-medium uppercase tracking-wider text-accent sm:text-sm">Why it works</span>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-neutral-50 sm:text-4xl lg:text-5xl">
-                Built by a coach who knows how to handle training with injury
-              </h2>
-              {/* TODO: Eddy's real qualification / credential goes here. Keep it
-                  factual. This is the line people will check. */}
-              <p className="mt-6 text-base leading-relaxed text-neutral-400 sm:text-lg">
-                Every program is written for one area at a time. What to load, how to
-                progress it, and what to keep training while you do.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="relative overflow-hidden bg-neutral-900 py-20 sm:py-24 lg:py-32">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(250,204,21,0.15),transparent)]" />
-
-        <div className="relative mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
-          {closingArt && (
-            <motion.div {...fadeUp} transition={{ duration: 0.6 }}>
-              <Media src="/media/training.jpg" ratio="aspect-[4/3] sm:aspect-[16/7]" label="Training at CMPD" />
-            </motion.div>
-          )}
-
-          <motion.div
-            {...fadeUp}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className={`text-center ${closingArt ? 'mt-12' : ''}`}
-          >
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-50 sm:text-4xl lg:text-5xl">
-              Stop waiting for it to settle
-            </h2>
-            <p className="mx-auto mt-5 max-w-lg text-base text-neutral-400 sm:text-lg">
-              Find the program for your area, or send the injury form and we will talk.
+          <div className="flex flex-col rounded-[30px] bg-neutral-900 p-8 ring-1 ring-inset ring-white/[0.05] sm:p-11">
+            <h2 className="text-3xl font-bold tracking-[-0.03em] sm:text-[2.5rem]">Carrying an injury?</h2>
+            <p className="mt-3.5 flex-1 text-base leading-relaxed text-neutral-400 sm:text-lg">
+              That is a different question: what you can load now and what has to wait. Send the form,
+              Eddy reads it, and it is written for you after a call.
             </p>
-            <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
-              <Link
-                href="/quiz"
-                className="rounded-md bg-accent px-8 py-4 text-center text-lg font-bold text-neutral-950 transition-colors hover:bg-accent-light glow"
-              >
-                Find your program
-              </Link>
-              <Link
-                href={CUSTOM_URL}
-                className="rounded-md border border-neutral-700 px-8 py-4 text-center text-lg font-medium text-neutral-50 transition-all hover:border-accent hover:bg-neutral-900"
-              >
-                Injured? Get a custom program
-              </Link>
-            </div>
-          </motion.div>
+            <Link
+              href={CUSTOM_URL}
+              className="mt-8 inline-flex h-14 items-center justify-center self-stretch rounded-full bg-white/10 px-8 font-semibold transition-colors hover:bg-white/15 sm:self-start"
+            >
+              Get a custom program
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-neutral-800 bg-neutral-950">
+      <footer className="border-t border-neutral-800">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center gap-8 md:flex-row md:items-start md:justify-between">
             <Link href="/" className="flex items-center" aria-label="CMPD, home">
@@ -357,17 +233,17 @@ export default function LandingPage() {
               <Link href="/privacy" className="text-neutral-400 transition-colors hover:text-neutral-50">
                 Privacy
               </Link>
+              <a href={APP_STORE_URL} className="text-neutral-400 transition-colors hover:text-neutral-50">
+                iPhone app
+              </a>
               <a href={LOGIN_URL} className="text-neutral-400 transition-colors hover:text-neutral-50">
-                Sign In
+                Sign in
               </a>
             </div>
           </div>
-
           <div className="mt-10 flex flex-col items-center gap-4 border-t border-neutral-800 pt-8 text-center md:flex-row md:justify-between md:text-left">
-            <p className="max-w-xl text-xs leading-relaxed text-neutral-500">
-              {MEDICAL_DISCLAIMER}
-            </p>
-            <p className="text-sm text-neutral-500">© {new Date().getFullYear()} CMPD. All rights reserved.</p>
+            <p className="max-w-xl text-xs leading-relaxed text-neutral-500">{MEDICAL_DISCLAIMER}</p>
+            <p className="text-sm text-neutral-500">&copy; {new Date().getFullYear()} CMPD. All rights reserved.</p>
           </div>
         </div>
       </footer>
