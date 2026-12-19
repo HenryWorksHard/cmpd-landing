@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: p ? `CMPD | Welcome to ${p.name}` : 'CMPD | Payment received' };
 }
 
-const STEPS = [
+const STEPS: { n: string; t: string; b: string; appStore?: boolean }[] = [
   {
     n: '01',
     t: 'Check your email',
@@ -32,8 +32,9 @@ const STEPS = [
   },
   {
     n: '02',
-    t: 'Open the CMPD app',
-    b: 'Phone, tablet or laptop. Your program is already on your account, with every session laid out and every exercise on video.',
+    t: 'Get the CMPD app',
+    b: 'On iPhone, download CMPD Fitness from the App Store and sign in with the email you paid with and your new password. On any other phone or a laptop, sign in on the web. Every session is laid out, with every exercise on video.',
+    appStore: true,
   },
   {
     n: '03',
@@ -85,6 +86,14 @@ export default async function WelcomePage({ params }: { params: Promise<{ slug: 
                 <p className="text-2xl font-bold gradient-text">{s.n}</p>
                 <h3 className="mt-2 font-semibold text-neutral-50">{s.t}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-400">{s.b}</p>
+                {s.appStore && (
+                  <a
+                    href={APP_STORE_URL}
+                    className="mt-4 inline-flex rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-neutral-950 transition-colors hover:bg-accent-light"
+                  >
+                    Get the iPhone app
+                  </a>
+                )}
               </li>
             ))}
           </ol>
