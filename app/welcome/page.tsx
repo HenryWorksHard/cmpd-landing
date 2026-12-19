@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { LOGIN_URL, MEDICAL_DISCLAIMER } from '../site';
+import { APP_STORE_URL, LOGIN_URL, MEDICAL_DISCLAIMER } from '../site';
 
 // Where Stripe sends someone after they pay.
 //
@@ -32,8 +32,9 @@ export default function WelcomePage() {
 
         <div className="mt-8 rounded-3xl border border-neutral-800 bg-neutral-900 p-6">
           <p className="leading-relaxed text-neutral-300">
-            We have sent you a link to set your password. Open it and your program is
-            waiting in the CMPD app.
+            We have sent you a link to set your password. Then download CMPD Fitness
+            from the App Store and sign in with the email you paid with and that
+            password. Not on iPhone? Sign in on the web instead.
           </p>
           <p className="mt-4 leading-relaxed text-neutral-400">
             Week one starts on the first Monday from now, so the program begins at the
@@ -50,10 +51,16 @@ export default function WelcomePage() {
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a
-            href={LOGIN_URL}
+            href={APP_STORE_URL}
             className="rounded-full bg-accent px-7 py-3.5 text-center font-semibold text-neutral-950 transition-colors hover:bg-accent-light"
           >
-            Go to the app
+            Get the iPhone app
+          </a>
+          <a
+            href={LOGIN_URL}
+            className="rounded-full bg-white/10 px-7 py-3.5 text-center font-semibold text-neutral-50 transition-colors hover:bg-white/15"
+          >
+            Sign in on the web
           </a>
           <Link
             href="/"
