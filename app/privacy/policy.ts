@@ -13,7 +13,7 @@
 // Kept here rather than inline in JSX so the same text can be rendered in the
 // app as well without the two drifting apart.
 
-export const LAST_UPDATED = '19 December 2026';
+export const LAST_UPDATED = '20 December 2026';
 
 export type Section = { heading: string; body: string[]; list?: string[] };
 
@@ -45,6 +45,7 @@ export const POLICY: Section[] = [
       'Nutrition data: the meals you log in the app, that is the meal name and its calories, protein, carbs and fat. If you use meal estimates, the meal photo and anything you type about the meal are used once to make the estimate, and we do not keep them.',
       'Account and technical data: your login details, the times you use the app, the device and browser you use, and your IP address.',
       'Payment data: what you bought and when. Card numbers are entered directly into Stripe and never reach us or our systems.',
+      'Free guide sign-ups: your first name, your email address and which guide you asked for. We use them to send you the guide and a short run of follow-up emails about training that area, and nothing else. Every one of those emails has a one-click unsubscribe.',
     ],
   },
   {
