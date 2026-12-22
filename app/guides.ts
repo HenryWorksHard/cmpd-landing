@@ -27,6 +27,10 @@ export type GuideExercise = {
   how: string[];
   /** One line on why it is in here. */
   why: string;
+  /** Picture: /guides/exercises/<image>.webp, the position with the working muscle lit. */
+  image: string;
+  /** Where you should feel it, matching the lit muscle in the picture. */
+  feel: string;
 };
 
 export type Guide = {
@@ -57,6 +61,8 @@ export const STOP_RULE =
 
 const BRIDGE: GuideExercise = {
   name: 'Glute bridge',
+  image: 'glute-bridge',
+  feel: 'Your glutes, not your lower back.',
   dose: '3 sets of 12 to 15',
   how: [
     'Lie on your back, knees bent, feet flat and hip-width apart.',
@@ -68,6 +74,8 @@ const BRIDGE: GuideExercise = {
 
 const CLAMSHELL: GuideExercise = {
   name: 'Clamshell',
+  image: 'clamshell',
+  feel: 'The side of your hip, under your hand.',
   dose: '3 sets of 15 each side',
   how: [
     'Lie on your side, knees bent, heels together.',
@@ -88,6 +96,8 @@ export const GUIDES: Record<string, Guide> = {
     exercises: [
       {
         name: 'Wall sit',
+        image: 'wall-sit',
+        feel: 'The front of your thighs.',
         dose: '4 holds of 30 seconds',
         how: [
           'Back flat on the wall, feet about a step out in front of you.',
@@ -98,6 +108,8 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         name: 'Terminal knee extension with a band',
+        image: 'terminal-knee-extension',
+        feel: 'The front of your thigh, just above the knee.',
         dose: '3 sets of 15',
         how: [
           'Loop a band behind your knee and anchor it in front of you at knee height.',
@@ -108,6 +120,8 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         name: 'Leg extension',
+        image: 'leg-extension',
+        feel: 'The front of your thighs.',
         dose: '3 sets of 15, light',
         how: [
           'Pick a weight you could do about 3 more reps with at the end of each set.',
@@ -134,6 +148,8 @@ export const GUIDES: Record<string, Guide> = {
     exercises: [
       {
         name: 'Wall external rotation hold',
+        image: 'wall-external-rotation-hold',
+        feel: 'The back of your shoulder.',
         dose: '4 holds of 30 seconds, at about 70% effort',
         how: [
           'Stand side-on to a wall, elbow bent to 90 degrees and tucked into your side.',
@@ -144,6 +160,8 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         name: 'Side-lying external rotation',
+        image: 'side-lying-external-rotation',
+        feel: 'The back of your shoulder.',
         dose: '3 sets of 12 to 15, very light',
         how: [
           'Lie on your side, top elbow tucked into your ribs and bent to 90 degrees. A rolled towel under the elbow helps.',
@@ -154,6 +172,8 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         name: 'Scapula push-up',
+        image: 'scapula-push-up',
+        feel: 'Under your armpit, along the side of your ribs.',
         dose: '3 sets of 12',
         how: [
           'Start in a push-up position, or on your knees.',
@@ -164,6 +184,8 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         name: 'Wall slide',
+        image: 'wall-slide',
+        feel: 'Around your shoulder blades and the backs of your shoulders.',
         dose: '3 sets of 10',
         how: [
           'Stand with your back to a wall, forearms and the backs of your hands against it.',
@@ -189,6 +211,8 @@ export const GUIDES: Record<string, Guide> = {
     exercises: [
       {
         name: 'Curl-up',
+        image: 'curl-up',
+        feel: 'Your stomach muscles, not your neck.',
         dose: '3 sets of 8, holding each for 5 seconds',
         how: [
           'Lie on your back with one knee bent and one leg straight, hands under the small of your back.',
@@ -199,6 +223,8 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         name: 'Bird dog',
+        image: 'bird-dog',
+        feel: 'Along your spine and in the glute of the leg you lift.',
         dose: '3 sets of 8 each side, holding each for 5 seconds',
         how: [
           'On your hands and knees, back flat.',
@@ -209,6 +235,8 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         name: 'Side plank',
+        image: 'side-plank',
+        feel: 'The side of your waist, on the bottom side.',
         dose: '3 holds of 20 seconds each side',
         how: [
           'On your side, elbow under your shoulder, body in one straight line.',
@@ -235,6 +263,8 @@ export const GUIDES: Record<string, Guide> = {
     exercises: [
       {
         name: 'Wall press',
+        image: 'wall-press',
+        feel: 'The side of the hip you stand on.',
         dose: '4 holds of 30 seconds, at about 70% effort',
         how: [
           'Stand side-on to a wall, about a foot away.',
@@ -245,6 +275,8 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         name: 'Side-lying hip raise',
+        image: 'side-lying-hip-raise',
+        feel: 'The side of your top hip.',
         dose: '3 sets of 12 each side',
         how: [
           'Lie on your side, bottom knee bent, top leg straight.',
@@ -272,6 +304,8 @@ export const GUIDES: Record<string, Guide> = {
     exercises: [
       {
         name: 'Chin nod',
+        image: 'chin-nod',
+        feel: 'Deep at the front of your neck. Light, never a strain.',
         dose: '3 sets of 10, holding each for 5 seconds',
         how: [
           'Lie on your back, knees bent, head resting on the floor.',
@@ -282,6 +316,8 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         name: 'Band pull-apart',
+        image: 'band-pull-apart',
+        feel: 'Between your shoulder blades.',
         dose: '3 sets of 15',
         how: [
           'Hold a light band at shoulder height, arms straight, hands shoulder-width apart.',
@@ -292,6 +328,8 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         name: 'Y raise, lying face down',
+        image: 'y-raise',
+        feel: 'Below and between your shoulder blades.',
         dose: '3 sets of 12',
         how: [
           'Lie face down, arms overhead in a Y shape, thumbs up.',
@@ -302,6 +340,8 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         name: 'Wall angel',
+        image: 'wall-angel',
+        feel: 'Your upper back and the backs of your shoulders.',
         dose: '3 sets of 10',
         how: [
           'Back against a wall, feet a little out from it, arms against the wall in a goalpost shape.',
@@ -327,6 +367,8 @@ export const GUIDES: Record<string, Guide> = {
     exercises: [
       {
         name: 'Goblet squat',
+        image: 'goblet-squat',
+        feel: 'The front of your thighs and your glutes.',
         dose: '3 sets of 10, very light',
         how: [
           'Hold a light dumbbell at your chest, feet a little wider than your hips.',
@@ -337,6 +379,8 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         name: 'Romanian deadlift',
+        image: 'romanian-deadlift',
+        feel: 'The backs of your thighs and your glutes.',
         dose: '3 sets of 10, light',
         how: [
           'Hold light dumbbells in front of your thighs, knees soft.',
@@ -347,6 +391,8 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         name: 'Dead bug',
+        image: 'dead-bug',
+        feel: 'Your stomach muscles, with your lower back staying flat.',
         dose: '3 sets of 8 each side',
         how: [
           'On your back, arms up, hips and knees bent to 90 degrees.',
@@ -357,6 +403,8 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         name: 'Farmers walk',
+        image: 'farmers-walk',
+        feel: 'Your grip, the tops of your shoulders and your trunk.',
         dose: '3 walks of 30 seconds',
         how: [
           'Pick up a dumbbell in each hand, a weight you could carry for longer.',

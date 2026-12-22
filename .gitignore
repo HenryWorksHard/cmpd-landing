@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# booklet build output
+scripts/booklet/.out.html
+scripts/booklet/*.pdf
