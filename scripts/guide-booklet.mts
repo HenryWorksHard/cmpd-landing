@@ -5,13 +5,17 @@
 //                                           review page and exercise codes (K1,
 //                                           S2 ...) for Eddy's notes
 //   node scripts/guide-booklet.mts site     one PDF per guide into
-//                                           public/guides/<id>.pdf
+//                                           public/guides/<id>.pdf, plus its
+//                                           first two pages as pictures in
+//                                           public/guides/preview/ for the
+//                                           sign-up page, and the email picture
+//                                           in public/guides/email/<id>.jpg
 //
 // Needs Playwright and Chrome: PLAYWRIGHT=/path/to/playwright (any install).
 // OUT=<file> sets where the review booklet goes.
 
 import { createRequire } from 'node:module';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GUIDES, PAIN_RULE, STOP_RULE, type Guide, type GuideExercise } from '../app/guides.ts';
@@ -30,7 +34,27 @@ const ORDER = ['knee', 'shoulder', 'lower-back', 'hip', 'neck', 'return'];
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const file = (p: string) => 'file://' + join(ROOT, p);
-const img = (id: string) => file(`public/guides/exercises/${id}.webp`);
+// Chrome stores a WebP or PNG in a PDF as raw pixels, about 200 KB a picture,
+// but passes a JPEG straight through. So the PDFs print from JPEG copies made
+// here (sharp ships with Next), which keeps each guide well under 1 MB.
+const CACHE = join(ROOT, 'scripts/booklet/.cache');
+const img = (id: string) => 'file://' + join(CACHE, `${id}.jpg`);
+const logo = () => 'file://' + join(CACHE, 'logo.png');
+
+async function prepareImages() {
+  const require = createRequire(import.meta.url);
+  const sharp = require('sharp');
+  mkdirSync(CACHE, { recursive: true });
+  // Remade whenever the source picture is newer than its copy.
+  const fresh = (src: string, out: string) => existsSync(out) && statSync(out).mtimeMs >= statSync(src).mtimeMs;
+  const dir = join(ROOT, 'public/guides/exercises');
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.webp'))) {
+    const out = join(CACHE, f.replace(/\.webp$/, '.jpg'));
+    if (!fresh(join(dir, f), out)) await sharp(join(dir, f)).jpeg({ quality: 82, mozjpeg: true }).toFile(out);
+  }
+  const lg = join(CACHE, 'logo.png');
+  if (!fresh(join(ROOT, 'public/logo.png'), lg)) await sharp(join(ROOT, 'public/logo.png')).resize({ width: 360 }).png().toFile(lg);
+}
 const money = (n: number) => `$${n.toFixed(2)}`;
 
 /** "4 holds of 30 seconds, at about 70% effort" -> 4 / holds of 30 seconds / at about 70% effort */
@@ -42,7 +66,7 @@ function splitDose(dose: string) {
 const label = (guideId: string, n: number) => (review ? `${CODE[guideId]}${n}` : String(n));
 
 function footer(guide: Guide, page: number) {
-  return `<footer><img class="flogo" src="${file('public/logo.png')}" alt=""><span>${esc(guide.title)}</span><span class="pn">${page}</span></footer>`;
+  return `<footer><img class="flogo" src="${logo()}" alt=""><span>${esc(guide.title)}</span><span class="pn">${page}</span></footer>`;
 }
 
 function opener(id: string, guide: Guide, program: Program, page: number) {
@@ -143,7 +167,7 @@ function closing(id: string, guide: Guide, program: Program, page: number) {
         <div><b>${sessionCount(program)}</b><span>sessions, 4 a week</span></div>
         <div><b>${money(program.price)}</b><span>once, ${money(Number(perSession(program)))} a session</span></div>
       </div>
-      <p class="cta">${esc(program.name)} <span>cmpdcollective.com/program/${esc(id)}</span></p>
+      <p class="cta">${esc(program.name)} <a href="https://cmpdcollective.com/program/${esc(id)}?utm_source=guide&amp;utm_medium=pdf&amp;utm_campaign=guide-${esc(id)}">cmpdcollective.com/program/${esc(id)}</a></p>
     </div>
     <p class="disc">${esc(MEDICAL_DISCLAIMER)}</p>
     ${footer(guide, page)}
@@ -175,7 +199,7 @@ function cover(firstPage: Record<string, number>) {
   return `
   <section class="page cover">
     <div class="aurora"></div>
-    <img class="logo" src="${file('public/logo.png')}" alt="CMPD">
+    <img class="logo" src="${logo()}" alt="CMPD">
     <h1 class="huge">Starter guides</h1>
     <p class="intro">Six free guides, one for each CMPD program. Each is the first four exercises from week one, with the dose, how to do it and where you should feel it.</p>
     <div class="tiles">${tiles}</div>
@@ -342,7 +366,7 @@ h1.sm.next { margin-top: 10mm; }
 .facts b { display: block; font-family: Sora; font-size: 17pt; color: #FACC15; }
 .facts span { font-size: 8.5pt; color: #a1a1aa; }
 .cta { margin: 6mm 0 0; font-family: Sora; font-size: 13pt; color: #fafafa; font-weight: 600; }
-.cta span { display: block; font-family: Inter; font-size: 10pt; font-weight: 500; color: #FACC15; margin-top: 1mm; }
+.cta a { display: block; text-decoration: none; font-family: Inter; font-size: 10pt; font-weight: 500; color: #FACC15; margin-top: 1mm; }
 .disc { margin: 8mm 0 0; font-size: 7.5pt; color: #71717a; line-height: 1.5; }
 `;
 
@@ -350,7 +374,7 @@ function html(body: string) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${body}</body></html>`;
 }
 
-async function print(doc: string, out: string) {
+async function print(doc: string, out: string, previews?: string) {
   const require = createRequire(import.meta.url);
   const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
   const tmp = join(ROOT, 'scripts/booklet/.out.html');
@@ -361,6 +385,15 @@ async function print(doc: string, out: string) {
   await page.evaluate(() => document.fonts.ready);
   mkdirSync(dirname(out), { recursive: true });
   await page.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true });
+  if (previews) {
+    // Pages 1 and 2 as pictures, for the sign-up page: what they are about to get.
+    const sharp = createRequire(import.meta.url)('sharp');
+    await page.setViewportSize({ width: 794, height: 1123 });
+    for (const i of [0, 1]) {
+      const png = await page.locator('.page').nth(i).screenshot();
+      await sharp(png).resize({ width: 640 }).webp({ quality: 80 }).toFile(`${previews}-${i + 1}.webp`);
+    }
+  }
   if (process.env.SHOTS) {
     // PNG of each page, for checking the layout by eye.
     await page.setViewportSize({ width: 794, height: 1123 });
@@ -373,6 +406,48 @@ async function print(doc: string, out: string) {
   console.log('wrote', out);
 }
 
+await prepareImages();
+
+// The four exercises as one picture for the guide email (email 1 in the app's
+// guide-emails.ts shows it from cmpdcollective.com/guides/email/<id>.jpg).
+// JPEG, because some mail apps still do not show WebP.
+async function emailImage(id: string) {
+  const guide = GUIDES[id];
+  const tiles = guide.exercises
+    .map(
+      (e, i) => `
+      <div class="et">
+        <div class="ep"><img src="${img(e.image)}" alt=""><span class="badge">${i + 1}</span></div>
+        <b>${esc(e.name)}</b><span>${esc(e.dose)}</span>
+      </div>`,
+    )
+    .join('');
+  const css = `
+    @font-face { font-family: Sora; src: url(${file('scripts/booklet/sora.woff2')}) format('woff2'); font-weight: 100 900; }
+    @font-face { font-family: Inter; src: url(${file('scripts/booklet/inter.woff2')}) format('woff2'); font-weight: 100 900; }
+    html, body { margin: 0; background: #18181b; }
+    .grid { width: 1040px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; padding: 0 0 12px; }
+    .ep { position: relative; }
+    .ep img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; display: block; }
+    .badge { position: absolute; left: 16px; top: 16px; width: 48px; height: 48px; border-radius: 12px; background: #FACC15; color: #000;
+      font: 700 26px Sora, sans-serif; display: flex; align-items: center; justify-content: center; }
+    .et b { display: block; margin-top: 16px; font: 600 30px/1.2 Sora, sans-serif; color: #fafafa; }
+    .et span:not(.badge) { display: block; margin-top: 6px; font: 400 25px Inter, sans-serif; color: #a1a1aa; }`;
+  const require = createRequire(import.meta.url);
+  const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
+  const sharp = require('sharp');
+  const tmp = join(ROOT, 'scripts/booklet/.out.html');
+  writeFileSync(tmp, `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="grid">${tiles}</div></body></html>`);
+  const browser = await chromium.launch({ channel: process.env.CHANNEL || 'chrome' });
+  const page = await browser.newPage({ viewport: { width: 1040, height: 1200 } });
+  await page.goto('file://' + tmp, { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  const png = await page.locator('.grid').screenshot();
+  await browser.close();
+  mkdirSync(join(ROOT, 'public/guides/email'), { recursive: true });
+  await sharp(png).jpeg({ quality: 80, mozjpeg: true }).toFile(join(ROOT, `public/guides/email/${id}.jpg`));
+}
+
 if (review) {
   // cover 1, review 2, then 4 pages per guide
   const first: Record<string, number> = {};
@@ -380,7 +455,10 @@ if (review) {
   const body = cover(first) + reviewPage() + ORDER.map((id) => guidePages(id, first[id])).join('');
   await print(html(body), process.env.OUT || join(ROOT, 'scripts/booklet/starter-guides-review.pdf'));
 } else {
-  for (const id of ORDER) {
-    await print(html(guidePages(id, 1)), join(ROOT, `public/guides/${id}.pdf`));
+  // ONLY=knee prints just one guide (handy with SHOTS to check a layout).
+  for (const id of ORDER.filter((x) => !process.env.ONLY || x === process.env.ONLY)) {
+    mkdirSync(join(ROOT, 'public/guides/preview'), { recursive: true });
+    await print(html(guidePages(id, 1)), join(ROOT, `public/guides/${id}.pdf`), join(ROOT, `public/guides/preview/${id}`));
+    await emailImage(id);
   }
 }

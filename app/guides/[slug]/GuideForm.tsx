@@ -30,7 +30,7 @@ export default function GuideForm({ slug, topic }: { slug: string; topic: string
       });
       const d = await r.json().catch(() => null);
       if (!r.ok || !d?.ok) throw new Error(d?.error ?? 'We could not send that. Try again in a moment.');
-      router.push(`/guides/${slug}/read`);
+      router.push(`/guides/${slug}/read?sent=1`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'We could not send that. Try again in a moment.');
       setBusy(false);
