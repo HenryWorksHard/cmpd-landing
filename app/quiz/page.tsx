@@ -263,9 +263,6 @@ export default function QuizPage() {
                   <Link href="/#programs" className="text-neutral-400 transition-colors hover:text-neutral-50">
                     See all programs
                   </Link>
-                  <Link href="/#questions" className="text-neutral-400 transition-colors hover:text-neutral-50">
-                    Questions
-                  </Link>
                 </div>
               </motion.div>
             )}
