@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import GuideForm from './[slug]/GuideForm';
-import { ExerciseTiles } from './[slug]/parts';
-import type { GuideExercise } from '../guides';
+import { GuideContents, GuideTeaser, ProgramLine, type Teaser } from './[slug]/parts';
 
 // Pick your area, then your name and email, on one page.
 //
@@ -24,8 +23,9 @@ export type PickerOption = {
   topic: string;
   program: string;
   weeks: number;
-  image: string;
-  exercises: GuideExercise[];
+  /** The program's price per session, e.g. "5.00". */
+  session: string;
+  teaser: Teaser;
 };
 
 const areaInAddress = () => new URLSearchParams(window.location.search).get('area');
@@ -79,7 +79,7 @@ export default function GuidePicker({ options }: { options: PickerOption[] }) {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={`/guides/exercises/${o.image}.webp`}
+                    src={`/guides/exercises/${o.teaser.image}.webp`}
                     alt=""
                     width={1200}
                     height={900}
@@ -119,9 +119,15 @@ export default function GuidePicker({ options }: { options: PickerOption[] }) {
             </div>
           </div>
           <section>
-            <h2 className="text-xl font-bold sm:text-2xl">What is in it</h2>
+            <h2 className="text-xl font-bold sm:text-2xl">What you get</h2>
             <div className="mt-4">
-              <ExerciseTiles exercises={chosen.exercises} aside />
+              <GuideTeaser teaser={chosen.teaser} />
+            </div>
+            <div className="mt-5">
+              <GuideContents />
+            </div>
+            <div className="mt-6">
+              <ProgramLine slug={chosen.slug} program={chosen.program} weeks={chosen.weeks} session={chosen.session} />
             </div>
           </section>
         </div>

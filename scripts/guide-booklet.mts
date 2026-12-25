@@ -5,11 +5,16 @@
 //                                           review page and exercise codes (K1,
 //                                           S2 ...) for Eddy's notes
 //   node scripts/guide-booklet.mts site     one PDF per guide into
-//                                           public/guides/<id>.pdf, plus its
-//                                           first two pages as pictures in
-//                                           public/guides/preview/ for the
-//                                           sign-up page, and the email picture
-//                                           in public/guides/email/<id>.jpg
+//                                           public/guides/<id>.pdf, the blurred
+//                                           pictures for the sign-up page in
+//                                           public/guides/locked/, and the
+//                                           email pictures in
+//                                           public/guides/email/
+//   node scripts/guide-booklet.mts pictures just the blurred and email
+//                                           pictures, no PDFs (quick)
+//
+// APP=/path/to/eddytrains-app also writes the exercises the guide email lists
+// (src/app/lib/guide-exercises.json there), so the email cannot fall behind.
 //
 // Needs Playwright and Chrome: PLAYWRIGHT=/path/to/playwright (any install).
 // OUT=<file> sets where the review booklet goes.
@@ -24,7 +29,7 @@ import { contentFor } from '../app/program-content.ts';
 import { MEDICAL_DISCLAIMER } from '../app/site.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const mode = process.argv[2] === 'site' ? 'site' : 'review';
+const mode = process.argv[2] === 'site' || process.argv[2] === 'pictures' ? process.argv[2] : 'review';
 const review = mode === 'review';
 
 /** Letter for each guide's exercise codes in the review copy. */
@@ -373,7 +378,7 @@ function html(body: string) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${body}</body></html>`;
 }
 
-async function print(doc: string, out: string, previews?: string) {
+async function print(doc: string, out: string) {
   const require = createRequire(import.meta.url);
   const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
   const tmp = join(ROOT, 'scripts/booklet/.out.html');
@@ -384,15 +389,6 @@ async function print(doc: string, out: string, previews?: string) {
   await page.evaluate(() => document.fonts.ready);
   mkdirSync(dirname(out), { recursive: true });
   await page.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true });
-  if (previews) {
-    // Pages 1 and 2 as pictures, for the sign-up page: what they are about to get.
-    const sharp = createRequire(import.meta.url)('sharp');
-    await page.setViewportSize({ width: 794, height: 1123 });
-    for (const i of [0, 1]) {
-      const png = await page.locator('.page').nth(i).screenshot();
-      await sharp(png).resize({ width: 640 }).webp({ quality: 80 }).toFile(`${previews}-${i + 1}.webp`);
-    }
-  }
   if (process.env.SHOTS) {
     // PNG of each page, for checking the layout by eye.
     await page.setViewportSize({ width: 794, height: 1123 });
@@ -407,9 +403,42 @@ async function print(doc: string, out: string, previews?: string) {
 
 await prepareImages();
 
-// The four exercises as one picture for the guide email (email 1 in the app's
-// guide-emails.ts shows it from cmpdcollective.com/guides/email/<id>.jpg).
-// JPEG, because some mail apps still do not show WebP.
+// Pictures for the sign-up page and the emails.
+//
+// locked/<id>-<n>.webp   the three exercises a visitor has not unlocked yet.
+//                        Blurred here, not in the browser, and named by number,
+//                        so the page gives nothing away to anyone who looks.
+// email/ex/<image>.jpg   one per exercise, for the tiles in email 1. JPEG,
+//                        because some mail apps do not show WebP, and with the
+//                        black lifted to the card colour so no edge shows.
+async function pictures() {
+  const sharp = createRequire(import.meta.url)('sharp');
+  const src = (image: string) => join(ROOT, `public/guides/exercises/${image}.webp`);
+  mkdirSync(join(ROOT, 'public/guides/locked'), { recursive: true });
+  mkdirSync(join(ROOT, 'public/guides/email/ex'), { recursive: true });
+  for (const id of ORDER) {
+    const locked = GUIDES[id].exercises.filter((e) => e.image !== GUIDES[id].teaser);
+    if (locked.length !== 3) throw new Error(`${id}: teaser must be the image of one of its four exercises`);
+    for (const [i, e] of locked.entries()) {
+      await sharp(src(e.image)).resize(480, 360).blur(20).webp({ quality: 60 }).toFile(join(ROOT, `public/guides/locked/${id}-${i + 1}.webp`));
+    }
+    for (const e of GUIDES[id].exercises) {
+      await sharp(src(e.image))
+        .resize(640, 480)
+        .composite([{ input: { create: { width: 640, height: 480, channels: 3, background: '#1a1a1a' } }, blend: 'lighten' }])
+        .jpeg({ quality: 82, mozjpeg: true })
+        .toFile(join(ROOT, `public/guides/email/ex/${e.image}.jpg`));
+    }
+  }
+  if (process.env.APP) {
+    const data = Object.fromEntries(ORDER.map((id) => [id, GUIDES[id].exercises.map(({ name, dose, image }) => ({ name, dose, image }))]));
+    writeFileSync(join(process.env.APP, 'src/app/lib/guide-exercises.json'), JSON.stringify(data, null, 2) + '\n');
+  }
+  console.log('wrote the sign-up and email pictures');
+}
+
+// The four exercises as one picture. Guide emails sent before 26 Dec 2026 show
+// it from cmpdcollective.com/guides/email/<id>.jpg, so it stays up to date.
 async function emailImage(id: string) {
   const guide = GUIDES[id];
   const tiles = guide.exercises
@@ -453,11 +482,13 @@ if (review) {
   ORDER.forEach((id, i) => (first[id] = 3 + i * 4));
   const body = cover(first) + reviewPage() + ORDER.map((id) => guidePages(id, first[id])).join('');
   await print(html(body), process.env.OUT || join(ROOT, 'scripts/booklet/starter-guides-review.pdf'));
+} else if (mode === 'pictures') {
+  await pictures();
 } else {
   // ONLY=knee prints just one guide (handy with SHOTS to check a layout).
   for (const id of ORDER.filter((x) => !process.env.ONLY || x === process.env.ONLY)) {
-    mkdirSync(join(ROOT, 'public/guides/preview'), { recursive: true });
-    await print(html(guidePages(id, 1)), join(ROOT, `public/guides/${id}.pdf`), join(ROOT, `public/guides/preview/${id}`));
+    await print(html(guidePages(id, 1)), join(ROOT, `public/guides/${id}.pdf`));
     await emailImage(id);
   }
+  await pictures();
 }

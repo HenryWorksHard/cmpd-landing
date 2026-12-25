@@ -7,7 +7,7 @@ import { programs, getProgram, perSession, sessionCount } from '../../../program
 import { contentFor } from '../../../program-content';
 import { guideFor, DAYS_NOTE, PAIN_RULE, STOP_RULE } from '../../../guides';
 import { MEDICAL_DISCLAIMER } from '../../../site';
-import { Badge, ExerciseTiles, PainScale, TwoWeeks, picture, splitDose } from '../parts';
+import { Badge, ExerciseTiles, PainScale, ProgramLine, TwoWeeks, picture, splitDose } from '../parts';
 import ExerciseVisual from './ExerciseVisual';
 import SentNote from './SentNote';
 
@@ -81,18 +81,15 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
           {/* For anyone ready now: seen on the first screen, blocks nothing.
               The full pitch is at the end, after the exercises. */}
-          <p className="mt-5 text-sm text-neutral-400">
-            Want the full {program.weeks} weeks now?{' '}
-            <Link href={`/program/${program.id}`} className="font-medium text-accent hover:underline">
-              {program.name}, <span className="whitespace-nowrap">${perSession(program)} a session</span>
-            </Link>
-          </p>
+          <div className="mt-5">
+            <ProgramLine slug={program.id} program={program.name} weeks={program.weeks} session={perSession(program)} />
+          </div>
         </div>
 
         <section className="mt-12">
           <h2 className="text-xl font-bold sm:text-2xl">The four exercises</h2>
           <div className="mt-4">
-            <ExerciseTiles exercises={guide.exercises} link />
+            <ExerciseTiles exercises={guide.exercises} />
           </div>
         </section>
 
