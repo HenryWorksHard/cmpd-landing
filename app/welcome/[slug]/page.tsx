@@ -39,7 +39,7 @@ const STEPS: { n: string; t: string; b: string; appStore?: boolean }[] = [
   {
     n: '03',
     t: 'Start on Monday',
-    b: 'Week one begins the first Monday from now, so you start at the start of a week rather than halfway through one. Have a look around before then.',
+    b: 'Week one begins on the next Monday, or today if today is Monday, so you start at the start of a week rather than halfway through one. Have a look around before then.',
   },
 ];
 
@@ -104,7 +104,7 @@ export default async function WelcomePage({ params }: { params: Promise<{ slug: 
             <span className="font-semibold text-neutral-50">
               {program.weeks} weeks, {sessionCount(program)} sessions.
             </span>{' '}
-            Access runs from the first Monday after today to the last training day of week{' '}
+            Access runs from that Monday to the last training day of week{' '}
             {program.weeks}.
           </p>
         </div>

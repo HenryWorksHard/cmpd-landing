@@ -48,6 +48,9 @@ export type Section = {
   fields: Field[];
 };
 
+const MIN_AGE = 16;
+const MAX_AGE = 100;
+
 export const INTAKE_SECTIONS: Section[] = [
   {
     n: "01",
@@ -308,7 +311,7 @@ export const INTAKE_SECTIONS: Section[] = [
     fields: [
       { name: "first_name", label: "First name", type: "text", required: true },
       { name: "last_name", label: "Last name", type: "text", required: true },
-      { name: "age", label: "Age", type: "number", required: true, min: 14, max: 100 },
+      { name: "age", label: "Age", type: "number", required: true, min: MIN_AGE, max: MAX_AGE, help: "You need to be 16 or over." },
       { name: "email", label: "Email address", type: "email", required: true },
       { name: "phone", label: "Phone number", type: "tel", required: true, help: "So we can call you about a time." },
     ],
@@ -322,6 +325,15 @@ export type Values = Record<string, string | string[]>;
 
 const asArray = (v: string | string[] | undefined): string[] =>
   v === undefined ? [] : Array.isArray(v) ? v : [v];
+
+/** What is wrong with the age given, or null. The page and the server both ask. */
+export function ageProblem(values: Values): string | null {
+  const age = Number(values.age);
+  if (!Number.isInteger(age) || age < 1 || age > MAX_AGE) return "Enter your age as a whole number.";
+  // The privacy policy says 16 and over, so the form has to as well.
+  if (age < MIN_AGE) return "You need to be 16 or over to send this form.";
+  return null;
+}
 
 /**
  * A conditional field is only asked, and only required, when its condition

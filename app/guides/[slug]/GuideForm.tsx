@@ -11,7 +11,7 @@ export default function GuideForm({ slug, topic }: { slug: string; topic: string
   const router = useRouter();
   const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
-  const [company, setCompany] = useState('');
+  const [trap, setTrap] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,7 +26,7 @@ export default function GuideForm({ slug, topic }: { slug: string; topic: string
       const r = await fetch('/api/guide', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug, first_name: firstName, email, company, source }),
+        body: JSON.stringify({ slug, first_name: firstName, email, trap, source }),
       });
       const d = await r.json().catch(() => null);
       if (!r.ok || !d?.ok) throw new Error(d?.error ?? 'We could not send that. Try again in a moment.');
@@ -72,17 +72,19 @@ export default function GuideForm({ slug, topic }: { slug: string; topic: string
         </label>
       </div>
 
-      {/* Honeypot: off screen for people, filled in by bots. */}
+      {/* Honeypot: off screen for people, filled in by bots. Named after nothing
+          a browser knows how to autofill, or a real person's details could land
+          in it and their sign-up would be thrown away. */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
-          Company
+          Leave this empty
           <input
             type="text"
-            name="company"
+            name="cmpd_trap"
             tabIndex={-1}
             autoComplete="off"
-            value={company}
-            onChange={(e) => setCompany(e.target.value)}
+            value={trap}
+            onChange={(e) => setTrap(e.target.value)}
           />
         </label>
       </div>

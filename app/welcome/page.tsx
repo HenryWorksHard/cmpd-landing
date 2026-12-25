@@ -37,7 +37,7 @@ export default function WelcomePage() {
             password. Not on iPhone? Sign in on the web instead.
           </p>
           <p className="mt-4 leading-relaxed text-neutral-400">
-            Week one starts on the first Monday from now, so the program begins at the
+            Week one starts on the next Monday, or today if today is Monday, so the program begins at the
             start of a week rather than halfway through one.
           </p>
           <p className="mt-4 text-sm text-neutral-500">

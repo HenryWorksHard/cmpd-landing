@@ -15,16 +15,16 @@ export const runtime = "nodejs";
 const ENDPOINT =
   process.env.GUIDE_ENDPOINT || "https://app.cmpdcollective.com/api/guides/lead";
 
-// Deliberately loose: the app checks again, and a too-clever pattern turns
-// away real addresses. This only catches typing mistakes.
-const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Catches typing mistakes, "sam@gmail.com," included. The app checks again.
+const EMAIL_SHAPE = /^[^\s@,;<>()]+@[^\s@,;<>()]+\.[a-z0-9-]*[a-z0-9]$/;
 
-// A few sign-ups an hour from one address is plenty for a person and a wall
-// for a script. In memory, so per server instance: a speed bump, not a lock.
+// Phones on the same mobile network can share one address, so after a popular
+// post many real people arrive from it: high enough for them, still a wall for
+// a script. In memory, so per server instance: a speed bump, not a lock.
 // The app also refuses to email the same guide to the same address twice in
 // a day, which is the protection that matters for someone else's inbox.
 const WINDOW_MS = 60 * 60 * 1000;
-const PER_WINDOW = 5;
+const PER_WINDOW = 40;
 const recent = new Map<string, number[]>();
 
 function allowed(ip: string): boolean {
@@ -45,7 +45,7 @@ type Body = {
   email?: string;
   source?: string;
   /** Honeypot. Hidden from people, filled in by bots. */
-  company?: string;
+  trap?: string;
 };
 
 export async function POST(req: Request) {
@@ -63,7 +63,7 @@ export async function POST(req: Request) {
 
   // A bot filled the hidden field. Tell it yes and store nothing, so it has
   // no reason to try a different way in.
-  if (body.company) return NextResponse.json({ ok: true });
+  if (body.trap) return NextResponse.json({ ok: true });
 
   const program = programs.find((p) => p.id === body.slug);
   if (!program || !GUIDES[program.id]) {
@@ -74,6 +74,9 @@ export async function POST(req: Request) {
   const email = (body.email ?? "").trim().toLowerCase().slice(0, 254);
   if (!firstName) {
     return NextResponse.json({ error: "Add your first name." }, { status: 422 });
+  }
+  if (/:\/\/|www\.|@/i.test(firstName)) {
+    return NextResponse.json({ error: "Just your first name, please." }, { status: 422 });
   }
   if (!EMAIL_SHAPE.test(email)) {
     return NextResponse.json({ error: "That email does not look right." }, { status: 422 });
