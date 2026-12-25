@@ -28,12 +28,12 @@ const STEPS: { n: string; t: string; b: string; appStore?: boolean }[] = [
   {
     n: '01',
     t: 'Check your email',
-    b: 'There is a link in your inbox to set a password. That is the only thing standing between you and the program. Check spam if it is not there in a few minutes.',
+    b: 'New here? There is a link in your inbox to set a password. That is the only thing standing between you and the program. Already use the CMPD app? Your program is in it now, so sign in as usual. Check spam if nothing has arrived in a few minutes.',
   },
   {
     n: '02',
     t: 'Get the CMPD app',
-    b: 'On iPhone, download CMPD Fitness from the App Store and sign in with the email you paid with and your new password. On any other phone or a laptop, sign in on the web. Every session is laid out, with every exercise on video.',
+    b: 'On iPhone, download CMPD Fitness from the App Store and sign in with the email you paid with and your password. On any other phone or a laptop, sign in on the web. Every session is laid out, with every exercise on video.',
     appStore: true,
   },
   {
