@@ -97,8 +97,8 @@ export default function GuideForm({ slug, topic }: { slug: string; topic: string
       {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
 
       <p className="mt-4 text-xs leading-relaxed text-neutral-500">
-        You get the guide straight away and by email, then a few emails over the next ten days
-        about {topic}. Unsubscribe in one click, any time.{' '}
+        You get the guide straight away and by email, a few emails over the next ten days about{' '}
+        {topic}, then the odd training tip or offer from CMPD. Unsubscribe in one click, any time.{' '}
         <Link href="/privacy" className="underline hover:text-neutral-300">
           Privacy
         </Link>
