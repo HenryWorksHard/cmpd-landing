@@ -17,10 +17,13 @@ export function Badge({ n, big = false }: { n: number; big?: boolean }) {
   );
 }
 
-/** The four exercises as small tiles: picture, number, name and dose. */
-export function ExerciseTiles({ exercises, link = false }: { exercises: GuideExercise[]; link?: boolean }) {
+/**
+ * The four exercises as small tiles: picture, number, name and dose.
+ * `aside` is for a narrow column beside a form: one tile per row there.
+ */
+export function ExerciseTiles({ exercises, link = false, aside = false }: { exercises: GuideExercise[]; link?: boolean; aside?: boolean }) {
   return (
-    <ol className="grid gap-3 sm:grid-cols-2">
+    <ol className={`grid gap-3 sm:grid-cols-2 ${aside ? 'lg:grid-cols-1' : ''}`}>
       {exercises.map((e, i) => {
         const inner = (
           <>
