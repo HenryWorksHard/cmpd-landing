@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   INTAKE_SECTIONS,
+  ageProblem,
   isVisible,
   missingFrom,
   redFlagsIn,
@@ -44,6 +45,9 @@ export async function POST(req: Request) {
       { status: 422 },
     );
   }
+
+  const badAge = ageProblem(values);
+  if (badAge) return NextResponse.json({ error: badAge }, { status: 422 });
 
   const secret = process.env.INTAKE_SECRET;
   if (!secret) {

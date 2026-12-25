@@ -7,6 +7,7 @@ import Nav from '../_components/Nav';
 import { MEDICAL_DISCLAIMER } from '../site';
 import {
   INTAKE_SECTIONS,
+  ageProblem,
   isVisible,
   missingFrom,
   redFlagsIn,
@@ -77,9 +78,9 @@ export default function CustomPage() {
       setError('That email address does not look right.');
       return;
     }
-    const age = Number(values.age);
-    if (!Number.isInteger(age) || age < 14 || age > 100) {
-      setError('Age should be a whole number between 14 and 100.');
+    const badAge = ageProblem(values);
+    if (badAge) {
+      setError(badAge);
       document.getElementById('f-age')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
       return;
     }
