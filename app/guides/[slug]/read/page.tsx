@@ -78,6 +78,15 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             Save the PDF
             <span className="font-normal text-neutral-400">with a tick sheet</span>
           </a>
+
+          {/* For anyone ready now: seen on the first screen, blocks nothing.
+              The full pitch is at the end, after the exercises. */}
+          <p className="mt-5 text-sm text-neutral-400">
+            Want the full {program.weeks} weeks now?{' '}
+            <Link href={`/program/${program.id}`} className="font-medium text-accent hover:underline">
+              {program.name}, <span className="whitespace-nowrap">${perSession(program)} a session</span>
+            </Link>
+          </p>
         </div>
 
         <section className="mt-12">
