@@ -128,7 +128,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
           <BuyButton slug={program.id} />
 
           <p className="mt-4 text-sm text-neutral-500">
-            Access starts the first Monday after you buy and runs to the last training day of
+            Week one starts on the next Monday (the same day if you buy on a Monday). Access runs to the last training day of
             week {program.weeks}. You will get an email to set your password.
           </p>
         </section>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 // The only interactive part of the sales page, so it is the only part that
 // ships as a client component. Everything else is static.
@@ -8,6 +8,16 @@ import { useState } from 'react';
 export default function BuyButton({ slug }: { slug: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Back from Stripe can bring this page back exactly as it was left, with the
+  // button still disabled. Let them try again.
+  useEffect(() => {
+    const back = (e: PageTransitionEvent) => {
+      if (e.persisted) setBusy(false);
+    };
+    window.addEventListener('pageshow', back);
+    return () => window.removeEventListener('pageshow', back);
+  }, []);
 
   async function buy() {
     setError(null);
