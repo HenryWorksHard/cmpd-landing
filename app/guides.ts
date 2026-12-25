@@ -1,10 +1,16 @@
 // The free starter guides, one per program.
 //
-// Each guide is the opening exercises of a paid program, taken from week one
-// of that program in the app: the same exercises, the same doses, the same
-// coaching notes. That is the whole idea. The guide is a real start, and the
-// program is what comes after it: the load, the range and the progression,
-// stepped up week by week. Nothing past week one belongs in here.
+// Each guide is four exercises Eddy picked to start someone off before the paid
+// program for that area. The guide is a real start, and the program is what
+// comes after it: the load, the range and the progression, stepped up week by
+// week. The exercises are Eddy's choice and do not have to be in week one of
+// the program, so never write that they are.
+//
+// Eddy's rules for every guide (25 Dec 2026):
+//   - train on non-consecutive days: one rest day between sessions is enough
+//   - holds are 3 x 45 to 60 seconds, reps are 10 to 12, single-sided work is
+//     no more than 10 each side (knee, shoulder and lower back)
+//   - name the muscle: quadriceps, not thighs
 //
 // Written as training, not treatment, the same as program-content.ts. The
 // guides do not diagnose anything and do not promise to fix anything.
@@ -17,7 +23,7 @@
 //   /media/guide-<id>-<n>.mp4   n = 1 to 4, in the order below
 // Drop a file in and it appears. Nothing to change here.
 //
-// Eddy reviews every word of this before it goes live.
+// Eddy reviewed the exercises, doses and wording on 25 Dec 2026.
 
 export type GuideExercise = {
   name: string;
@@ -72,6 +78,13 @@ const BRIDGE: GuideExercise = {
   why: 'Strong glutes take load off the knees and the lower back every time you stand, bend and lift.',
 };
 
+// The same rule in every guide, so the calendar and the words never disagree.
+const HOW_OFTEN =
+  'Twice a week, on non-consecutive days, for two weeks. One rest day between sessions is enough. Rest about a minute between sets.';
+
+/** Under the calendar, which shows Monday and Thursday. */
+export const DAYS_NOTE = 'Monday and Thursday shown. Any two days work, as long as they are not back to back.';
+
 const CLAMSHELL: GuideExercise = {
   name: 'Clamshell',
   image: 'clamshell',
@@ -92,50 +105,60 @@ export const GUIDES: Record<string, Guide> = {
     topic: 'stronger knees',
     headline: 'Four exercises to start building stronger knees',
     intro:
-      'These are the first exercises from Knee Strength. Enough to get the knee working again, not so much that it complains.',
+      'Four exercises to get you ready for Knee Strength. Enough to get the knee working again, not so much that it complains.',
     exercises: [
       {
         name: 'Wall sit',
         image: 'wall-sit',
-        feel: 'The front of your thighs.',
-        dose: '4 holds of 30 seconds',
+        feel: 'Your quadriceps.',
+        dose: '3 holds of 45 to 60 seconds',
         how: [
           'Back flat on the wall, feet about a step out in front of you.',
-          'Slide down to whatever knee angle is comfortable. Deeper is not the goal yet.',
-          'This should ease the knee, not provoke it. If it bites, come up higher.',
+          'Slide down until your knees are bent to 90 degrees. That is the goal.',
+          'This is an isometric exercise, so nothing moves. It should have a soothing effect on any patellar tendinopathy you may be feeling.',
         ],
-        why: 'A hold works the quads without moving the joint, the gentlest way to start loading a knee.',
+        why: 'Loads the quadriceps without moving the knee, which makes it a good place to start.',
       },
       {
         name: 'Terminal knee extension with a band',
         image: 'terminal-knee-extension',
-        feel: 'The front of your thigh, just above the knee.',
-        dose: '3 sets of 15',
+        feel: 'Your quadriceps, just above the knee.',
+        dose: '3 sets of 10',
         how: [
           'Loop a band behind your knee and anchor it in front of you at knee height.',
           'Start with the knee slightly bent, then straighten it hard against the band.',
-          'The work is in the last few degrees. Squeeze your quad at the top for a second.',
+          'The work is in the last few degrees. Squeeze your quadriceps at the top for a second.',
         ],
         why: 'Fully straightening the knee is often the first thing to go. This trains exactly that.',
       },
       {
         name: 'Leg extension',
         image: 'leg-extension',
-        feel: 'The front of your thighs.',
-        dose: '3 sets of 15, light',
+        feel: 'Your quadriceps.',
+        dose: '3 sets of 10 to 12, light',
         how: [
           'Pick a weight you could do about 3 more reps with at the end of each set.',
           'Use only the range that feels fine. Partial range counts.',
           'Take 3 seconds to lower every rep.',
         ],
-        why: 'Loads the quads on their own, so the rest of you cannot help them out.',
+        why: 'Loads the quadriceps on their own, so the rest of you cannot help them out.',
       },
-      CLAMSHELL,
+      {
+        name: 'Single-leg squat',
+        image: 'single-leg-squat',
+        feel: 'The quadriceps and glute of the leg you stand on.',
+        dose: '3 sets of up to 10 each side',
+        how: [
+          'Stand on one leg, close to a wall or chair you can touch for balance.',
+          'Sit your hips back and down as far as you can control. Keep your knee in line with your toes.',
+          'Push through your whole foot to stand up. End the set when your knee starts to drift inwards.',
+        ],
+        why: 'Each leg has to carry you on its own, so the stronger side cannot cover for the weaker one.',
+      },
     ],
-    howOften:
-      'Twice a week, with at least two days between, for two weeks. Rest about a minute between sets.',
+    howOften: HOW_OFTEN,
     next:
-      'These four are the start of week one, not the whole thing. In two weeks they will feel easy, and that is where most people either stop or guess. Knee Strength takes it from there: depth coming back on a schedule, hamstrings and calves trained properly, and single-leg work added as control holds, every session laid out in the CMPD app.',
+      'These four are the start, not the whole thing. In two weeks they will feel easy, and that is where most people either stop or guess. Knee Strength takes it from there: depth coming back on a schedule, hamstrings and calves trained properly, and single-leg work loaded up as control holds, every session laid out in the CMPD app.',
   },
 
   shoulder: {
@@ -144,13 +167,13 @@ export const GUIDES: Record<string, Guide> = {
     topic: 'stronger shoulders',
     headline: 'Four exercises to start building stronger shoulders',
     intro:
-      'These are the first exercises from Shoulder Strength. They work the small muscles that hold the joint together, before any pressing comes back.',
+      'Four exercises to get you ready for Shoulder Strength. They start with the small muscles that hold the joint together and finish with a light press overhead.',
     exercises: [
       {
         name: 'Wall external rotation hold',
         image: 'wall-external-rotation-hold',
         feel: 'The back of your shoulder.',
-        dose: '4 holds of 30 seconds, at about 70% effort',
+        dose: '3 holds of 45 to 60 seconds, at about 70% effort',
         how: [
           'Stand side-on to a wall, elbow bent to 90 degrees and tucked into your side.',
           'Press the back of your wrist into the wall, as if turning your forearm outwards. Nothing moves.',
@@ -159,22 +182,22 @@ export const GUIDES: Record<string, Guide> = {
         why: 'Works the rotator cuff with no movement at all, the gentlest way to start a shoulder working again.',
       },
       {
-        name: 'Side-lying external rotation',
-        image: 'side-lying-external-rotation',
-        feel: 'The back of your shoulder.',
-        dose: '3 sets of 12 to 15, very light',
+        name: 'Kettlebell or dumbbell arm bar',
+        image: 'arm-bar',
+        feel: 'Deep around the shoulder of the arm holding the weight.',
+        dose: '3 sets of up to 10 each side, light',
         how: [
-          'Lie on your side, top elbow tucked into your ribs and bent to 90 degrees. A rolled towel under the elbow helps.',
-          'Rotate your forearm up, keeping the elbow pinned. Small range.',
-          'Very light dumbbell. Finish each set with about 3 reps left in you.',
+          'Lie on your back and press a light weight straight up with one arm. Bend the knee on that same side.',
+          'Keep your arm pointing at the ceiling and roll away from it, until that knee rests on the floor in front of you.',
+          'Pause for a breath with your shoulder pulled into its socket, then roll back slowly.',
         ],
-        why: 'The cuff keeps the ball centred in the socket. Here it gets trained on purpose rather than hoped for.',
+        why: 'The rotator cuff has to keep the shoulder centred while your body turns underneath it.',
       },
       {
         name: 'Scapula push-up',
         image: 'scapula-push-up',
         feel: 'Under your armpit, along the side of your ribs.',
-        dose: '3 sets of 12',
+        dose: '3 sets of 10 to 12',
         how: [
           'Start in a push-up position, or on your knees.',
           'Keep your elbows locked. Let your chest sink between your shoulder blades, then push the floor away.',
@@ -183,22 +206,21 @@ export const GUIDES: Record<string, Guide> = {
         why: 'Trains the muscle that holds your shoulder blade against your ribs, the base every press sits on.',
       },
       {
-        name: 'Wall slide',
-        image: 'wall-slide',
-        feel: 'Around your shoulder blades and the backs of your shoulders.',
-        dose: '3 sets of 10',
+        name: 'Half-kneeling overhead press, one arm',
+        image: 'half-kneeling-press',
+        feel: 'The shoulder you press with, and your trunk keeping you upright.',
+        dose: '3 sets of up to 10 each side, light',
         how: [
-          'Stand with your back to a wall, forearms and the backs of your hands against it.',
-          'Slide your arms up, keeping contact with the wall.',
-          'Stop where your lower back wants to arch or your hands want to leave the wall. That is your range for now.',
+          'Kneel on one knee, other foot in front. Hold a light kettlebell or dumbbell at your shoulder, on the kneeling side.',
+          'Squeeze that glute, keep your ribs down and press up until your arm is by your ear.',
+          'Lower it slowly. If your lower back arches, go lighter.',
         ],
-        why: 'Gets the arm overhead with the shoulder blade doing its job, rather than your lower back covering for it.',
+        why: 'Half kneeling stops your lower back helping, so the shoulder does the work.',
       },
     ],
-    howOften:
-      'Twice a week, with at least two days between, for two weeks. Rest about a minute between sets.',
+    howOften: HOW_OFTEN,
     next:
-      'These four are the start of week one, not the whole thing. Once the cuff and shoulder blade are doing their job, the shoulder is ready for load, and that is where guessing goes wrong. Shoulder Strength takes it from there: pressing rebuilt in order from supported angles to free weights, pulling matched to pressing, and cuff work every session, all laid out in the CMPD app.',
+      'These four are the start, not the whole thing. Once the cuff and shoulder blade are doing their job, the shoulder is ready for more load, and that is where guessing goes wrong. Shoulder Strength takes it from there: pressing rebuilt in order from supported angles to free weights, pulling matched to pressing, and cuff work every session, all laid out in the CMPD app.',
   },
 
   'lower-back': {
@@ -207,13 +229,13 @@ export const GUIDES: Record<string, Guide> = {
     topic: 'a stronger lower back',
     headline: 'Four exercises to start building a stronger lower back',
     intro:
-      'These are the first exercises from Lower Back Strength. They build the endurance that lets your trunk hold still under load, which is what a back needs before any heavy lifting.',
+      'Four exercises to get you ready for Lower Back Strength. They build the endurance that lets your trunk hold still under load, which is what a back needs before any heavy lifting.',
     exercises: [
       {
         name: 'Curl-up',
         image: 'curl-up',
         feel: 'Your stomach muscles, not your neck.',
-        dose: '3 sets of 8, holding each for 5 seconds',
+        dose: '3 sets of 10, holding each for 5 seconds',
         how: [
           'Lie on your back with one knee bent and one leg straight, hands under the small of your back.',
           'Brace lightly, then lift your head and shoulders just off the floor. Keep your neck still.',
@@ -237,20 +259,19 @@ export const GUIDES: Record<string, Guide> = {
         name: 'Side plank',
         image: 'side-plank',
         feel: 'The side of your waist, on the bottom side.',
-        dose: '3 holds of 20 seconds each side',
+        dose: '3 holds of 45 to 60 seconds each side',
         how: [
           'On your side, elbow under your shoulder, body in one straight line.',
           'Lift your hips and hold.',
-          'Do it from your knees if the full version is too much.',
+          'Do it from your knees if you cannot hold the full version that long yet.',
         ],
         why: 'The sides of your trunk get trained least and matter most when you carry or lift with one hand.',
       },
-      BRIDGE,
+      { ...BRIDGE, dose: '3 sets of 10 to 12' },
     ],
-    howOften:
-      'Twice a week, with at least two days between, for two weeks. Rest about a minute between sets.',
+    howOften: HOW_OFTEN,
     next:
-      'These four are the start of week one, not the whole thing. A back gets strong by handling load, and these are what make it ready for that. Lower Back Strength takes it from there: bracing under load, hinging from the floor up, and carries progressed week by week, every session laid out in the CMPD app.',
+      'These four are the start, not the whole thing. A back gets strong by handling load, and these are what make it ready for that. Lower Back Strength takes it from there: bracing under load, hinging from the floor up, and carries progressed week by week, every session laid out in the CMPD app.',
   },
 
   hip: {
@@ -259,39 +280,38 @@ export const GUIDES: Record<string, Guide> = {
     topic: 'stronger hips',
     headline: 'Four exercises to start building stronger hips',
     intro:
-      'These are the first exercises from Hip & Glute Strength. They start with a hold and build to movement, in the order the side of the hip responds best to.',
+      'Four exercises to get you ready for Hip & Glute Strength. Two on your feet and two on the floor, so your hips get strong and learn to hold you steady.',
     exercises: [
       {
-        name: 'Wall press',
-        image: 'wall-press',
-        feel: 'The side of the hip you stand on.',
-        dose: '4 holds of 30 seconds, at about 70% effort',
+        name: 'Single-leg deadlift',
+        image: 'single-leg-deadlift',
+        feel: 'The glute and hamstring of the leg you stand on.',
+        dose: '3 sets of up to 10 each side',
         how: [
-          'Stand side-on to a wall, about a foot away.',
-          'Lift the knee nearest the wall to hip height and press the outside of it into the wall. Nothing moves.',
-          'About 70% effort. It should settle the hip, not stir it up. Swap sides each hold.',
+          'Stand on one leg with a soft knee. Start with no weight, then add a light dumbbell.',
+          'Push your hips back and let your free leg reach out behind you. Keep your back flat and your hips level.',
+          'Stop when you feel your hamstring, then drive your hips forward to stand up. Touch a wall if you need the balance.',
         ],
-        why: 'A hold gets the side of the hip working with no movement, the gentlest way to start.',
+        why: 'Your glute does the lifting while the side of your hip keeps you level, on one leg at a time.',
       },
       {
-        name: 'Side-lying hip raise',
-        image: 'side-lying-hip-raise',
-        feel: 'The side of your top hip.',
-        dose: '3 sets of 12 each side',
+        name: 'Banded crab walk',
+        image: 'banded-crab-walk',
+        feel: 'The sides of your hips.',
+        dose: '3 sets of 10 steps each way',
         how: [
-          'Lie on your side, bottom knee bent, top leg straight.',
-          'Lift the top leg, leading with your heel.',
-          'Do not roll your hips back. Lower it slowly.',
+          'Put a loop band around both legs, just above your knees. Feet hip-width apart, toes forward.',
+          'Sit into a small squat and step sideways. Keep the band tight the whole time.',
+          'Small, slow steps. Do not let your knees fall inwards.',
         ],
-        why: 'Works the side of the hip through range, the next step after the hold.',
+        why: 'Trains the side of the hip while you are standing, which is where you need it.',
       },
       CLAMSHELL,
       BRIDGE,
     ],
-    howOften:
-      'Twice a week, with at least two days between, for two weeks. Rest about a minute between sets.',
+    howOften: HOW_OFTEN,
     next:
-      'These four are the start of week one, not the whole thing. Hips respond to load through range, and these get them ready for it. Hip & Glute Strength takes it from there: loaded hinging, single-leg strength and deep positions rebuilt under load, every session laid out in the CMPD app.',
+      'These four are the start, not the whole thing. Hips respond to load through range, and these get them ready for it. Hip & Glute Strength takes it from there: loaded hinging, single-leg strength and deep positions rebuilt under load, every session laid out in the CMPD app.',
   },
 
   neck: {
@@ -300,7 +320,7 @@ export const GUIDES: Record<string, Guide> = {
     topic: 'a stronger neck and upper back',
     headline: 'Four exercises for a stronger neck and upper back',
     intro:
-      'These are the first exercises from Neck & Upper Back Strength. Gentle, direct work for the muscles that hold your head and shoulder blades where they belong.',
+      'Four exercises to get you ready for Neck & Upper Back Strength. Gentle, direct work for the muscles that hold your head and shoulder blades where they belong.',
     exercises: [
       {
         name: 'Chin nod',
@@ -351,10 +371,9 @@ export const GUIDES: Record<string, Guide> = {
         why: 'Puts the neck, shoulder blades and upper back to work together, the way they have to all day.',
       },
     ],
-    howOften:
-      'Twice a week, with at least two days between, for two weeks. Rest about a minute between sets.',
+    howOften: HOW_OFTEN,
     next:
-      'These four are the start of week one, not the whole thing. Most people feel a difference quickly, and then stop before it lasts. Neck & Upper Back Strength takes it from there: direct neck work loaded gently, rowing at the volume it actually takes, and the shoulder work that supports it, every session laid out in the CMPD app.',
+      'These four are the start, not the whole thing. Most people feel a difference quickly, and then stop before it lasts. Neck & Upper Back Strength takes it from there: direct neck work loaded gently, rowing at the volume it actually takes, and the shoulder work that supports it, every session laid out in the CMPD app.',
   },
 
   return: {
@@ -363,12 +382,12 @@ export const GUIDES: Record<string, Guide> = {
     topic: 'getting back into training',
     headline: 'Four exercises to start your comeback the right way',
     intro:
-      'These are the first exercises from Return to Training. They will feel too easy. That is the point: your strength comes back faster than your tendons and joints adapt, and that gap is where comebacks go wrong.',
+      'Four exercises to get you ready for Return to Training. They will feel too easy. That is the point: your strength comes back faster than your tendons and joints adapt, and that gap is where comebacks go wrong.',
     exercises: [
       {
         name: 'Goblet squat',
         image: 'goblet-squat',
-        feel: 'The front of your thighs and your glutes.',
+        feel: 'Your quadriceps and your glutes.',
         dose: '3 sets of 10, very light',
         how: [
           'Hold a light dumbbell at your chest, feet a little wider than your hips.',
@@ -380,7 +399,7 @@ export const GUIDES: Record<string, Guide> = {
       {
         name: 'Romanian deadlift',
         image: 'romanian-deadlift',
-        feel: 'The backs of your thighs and your glutes.',
+        feel: 'Your hamstrings and your glutes.',
         dose: '3 sets of 10, light',
         how: [
           'Hold light dumbbells in front of your thighs, knees soft.',
@@ -414,10 +433,9 @@ export const GUIDES: Record<string, Guide> = {
         why: 'Works your whole body at once, builds grip, and is hard to do badly.',
       },
     ],
-    howOften:
-      'Twice a week, with at least two days between, for two weeks. Rest about a minute between sets.',
+    howOften: HOW_OFTEN,
     next:
-      'These four are the start of week one, not the whole thing. The hard part of a comeback is not starting, it is pacing the next twelve weeks so you are still going in week ten. Return to Training does that for you: full body from day one, with load and volume stepping up on a schedule rather than on how good you feel that morning, every session laid out in the CMPD app.',
+      'These four are the start, not the whole thing. The hard part of a comeback is not starting, it is pacing the next twelve weeks so you are still going in week ten. Return to Training does that for you: full body from day one, with load and volume stepping up on a schedule rather than on how good you feel that morning, every session laid out in the CMPD app.',
   },
 };
 

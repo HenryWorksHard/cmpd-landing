@@ -5,7 +5,7 @@ import Nav from '../../../_components/Nav';
 import BuyButton from '../../../program/[slug]/BuyButton';
 import { programs, getProgram, perSession, sessionCount } from '../../../programs';
 import { contentFor } from '../../../program-content';
-import { guideFor, PAIN_RULE, STOP_RULE } from '../../../guides';
+import { guideFor, DAYS_NOTE, PAIN_RULE, STOP_RULE } from '../../../guides';
 import { MEDICAL_DISCLAIMER } from '../../../site';
 import { Badge, ExerciseTiles, PainScale, TwoWeeks, picture, splitDose } from '../parts';
 import ExerciseVisual from './ExerciseVisual';
@@ -54,7 +54,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <main className="mx-auto max-w-5xl px-5 pb-24 pt-28 sm:px-6 sm:pt-32">
         <div className="max-w-3xl">
           <SentNote />
-          <p className="text-sm font-medium text-accent">From {program.name}, week one</p>
+          <p className="text-sm font-medium text-accent">The free starter for {program.name}</p>
           <h1 className="mt-3 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
             {guide.title}
           </h1>
@@ -119,7 +119,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </div>
             <p className="mt-4 leading-relaxed text-neutral-300">{guide.howOften}</p>
             <p className="mt-2 text-sm text-neutral-500">
-              Monday and Thursday shown. Any two days with at least two days between them work.
+              {DAYS_NOTE}
             </p>
           </section>
           <section className={`${card} p-5 sm:p-6`}>

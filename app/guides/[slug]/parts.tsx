@@ -62,7 +62,7 @@ export function ExerciseTiles({ exercises, link = false, aside = false }: { exer
 
 const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
-/** Two weeks, Monday and Thursday lit: what "twice a week, two days apart" looks like. */
+/** Two weeks, Monday and Thursday lit: what "twice a week, not back to back" looks like. */
 export function TwoWeeks() {
   return (
     <div className="grid gap-1.5" aria-hidden>

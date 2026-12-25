@@ -18,7 +18,7 @@ import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GUIDES, PAIN_RULE, STOP_RULE, type Guide, type GuideExercise } from '../app/guides.ts';
+import { DAYS_NOTE, GUIDES, PAIN_RULE, STOP_RULE, type Guide, type GuideExercise } from '../app/guides.ts';
 import { programs, perSession, sessionCount, type Program } from '../app/programs.ts';
 import { contentFor } from '../app/program-content.ts';
 import { MEDICAL_DISCLAIMER } from '../app/site.ts';
@@ -90,7 +90,7 @@ function opener(id: string, guide: Guide, program: Program, page: number) {
   return `
   <section class="page">
     <div class="aurora"></div>
-    <p class="from">From ${esc(program.name)}, week one</p>
+    <p class="from">The free starter for ${esc(program.name)}</p>
     <h1>${esc(guide.title)}</h1>
     <p class="intro">${esc(guide.intro)}</p>
     <h2>The four exercises</h2>
@@ -105,7 +105,7 @@ function opener(id: string, guide: Guide, program: Program, page: number) {
         <h3>How often</h3>
         <div class="cal">${week(1)}${week(2)}</div>
         <p>${esc(guide.howOften)}</p>
-        <p class="note">Monday and Thursday shown. Any two days with at least two days between them work.</p>
+        <p class="note">${esc(DAYS_NOTE)}</p>
       </div>
       <div class="card">
         <h3>How much it should hurt</h3>
@@ -192,7 +192,7 @@ function cover(firstPage: Record<string, number>) {
     return `
       <div class="tile">
         <img src="${img(g.exercises[0].image)}" alt="">
-        <div><b>${esc(g.title)}</b><span>From ${esc(p.name)}</span>
+        <div><b>${esc(g.title)}</b><span>For ${esc(p.name)}</span>
         <span class="kw">Comment ${esc(g.keyword)}</span>${review ? `<span class="pg">Page ${firstPage[id]}</span>` : ''}</div>
       </div>`;
   }).join('');
@@ -201,7 +201,7 @@ function cover(firstPage: Record<string, number>) {
     <div class="aurora"></div>
     <img class="logo" src="${logo()}" alt="CMPD">
     <h1 class="huge">Starter guides</h1>
-    <p class="intro">Six free guides, one for each CMPD program. Each is the first four exercises from week one, with the dose, how to do it and where you should feel it.</p>
+    <p class="intro">Six free guides, one for each CMPD program. Each is four exercises to start with, with the dose, how to do them and where you should feel it.</p>
     <div class="tiles">${tiles}</div>
     ${review ? `<p class="draft">Draft for Eddy's review, ${new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}</p>` : ''}
   </section>`;
@@ -214,26 +214,25 @@ function reviewPage() {
     <h1 class="sm">How to send changes</h1>
     <p class="intro">Every exercise has a code: K for knee, S shoulder, B lower back, H hip, N neck, R comeback. Send changes as a list, one line each, and we will make them.</p>
     <div class="card mono">
-      <p>K2: 3 sets of 12, not 15</p>
+      <p>K2: 3 sets of 8, not 10</p>
       <p>S4: swap for a different exercise, and say which</p>
       <p>Hip, before you start: add "a recent hip replacement"</p>
-      <p>B3 picture: hips too low</p>
+      <p>B3 diagram: hips too low</p>
     </div>
     <h2>What to check</h2>
     <ol class="check">
-      <li><b>The exercises and their order.</b> Are these the right first four from week one of each program?</li>
-      <li><b>The doses.</b> Sets, reps, holds and effort.</li>
+      <li><b>The exercises and their order.</b> Are these the right four to start someone on?</li>
+      <li><b>The doses.</b> Sets, reps, tempo and effort.</li>
       <li><b>The steps and the why.</b> Three steps each, in the order you do them.</li>
-      <li><b>Where you feel it.</b> New lines we wrote to match the picture. Check every one.</li>
-      <li><b>The pictures.</b> Is the position right? The yellow is where the work should be felt.</li>
+      <li><b>Where you feel it.</b> New lines we wrote to match the diagram. Check every one.</li>
+      <li><b>The diagrams.</b> Is the position in the diagram right? The yellow is the muscle where it should be felt.</li>
       <li><b>Who it is not for, and the pain rule.</b> Same wording as the programs.</li>
       <li><b>What comes next.</b> The pitch for the program at the end of each guide.</li>
     </ol>
     <h2>Questions from us</h2>
     <ul class="qs">
-      <li>The wall sit picture (K1) shows about 90 degrees at the knee. The steps say go only as deep as is comfortable. Is the picture fine, or should it be shallower?</li>
-      <li>The pictures are 3D figures we made. We can swap in photos or clips of you for any of them, any time.</li>
-      <li>Once you sign off, these become the PDFs on the website and in the guide email.</li>
+      <li>The diagrams are 3D figures we made. We can swap in photos or clips of you for any of them, any time.</li>
+      <li>These are the same guides that are on the website and in the guide email. Any change you send goes into all of them.</li>
     </ul>
   </section>`;
 }
@@ -316,8 +315,8 @@ h1.sm.next { margin-top: 10mm; }
 /* exercise pages */
 .exs { display: grid; grid-template-rows: 1fr 1fr; gap: 6mm; height: 100%; }
 .ex { background: rgba(255,255,255,.075); border: 1px solid rgba(255,255,255,.09); border-radius: 5mm; padding: 5mm; display: flex; flex-direction: column; }
-.top { display: grid; grid-template-columns: 98mm 1fr; gap: 5mm; }
-.pic img { width: 98mm; height: 73.5mm; object-fit: cover; border-radius: 3mm; display: block; }
+.top { display: grid; grid-template-columns: 92mm 1fr; gap: 5mm; }
+.pic img { width: 92mm; height: 69mm; object-fit: cover; border-radius: 3mm; display: block; }
 .info h2 { font-size: 15pt; line-height: 1.15; margin: 3mm 0 3mm; }
 .dose { display: flex; align-items: baseline; gap: 2mm; }
 .count { font-family: Sora; font-weight: 700; font-size: 26pt; line-height: 1; color: #FACC15; }

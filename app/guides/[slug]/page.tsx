@@ -42,12 +42,12 @@ export default async function GuideSignupPage({ params }: { params: Promise<{ sl
       <main className="mx-auto max-w-6xl px-5 pb-24 pt-28 sm:px-6 sm:pt-32">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
           <div>
-            <p className="text-sm font-medium text-accent">Free guide, from {program.name}</p>
+            <p className="text-sm font-medium text-accent">Free guide, for {program.name}</p>
             <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
               {guide.headline}
             </h1>
             <p className="mt-4 text-lg text-neutral-300 sm:text-xl">
-              The opening exercises from {program.name}, our {program.weeks}-week program. The sets, the reps and
+              Four exercises to get you ready for {program.name}, our {program.weeks}-week program. The sets, the reps and
               where you should feel it. Free.
             </p>
 
