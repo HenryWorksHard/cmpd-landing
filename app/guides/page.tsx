@@ -20,7 +20,7 @@ const AREAS: { slug: string; label: string; detail: string; image: string }[] = 
   { slug: 'lower-back', label: 'Lower back', detail: 'Stiff, sore or it goes on you', image: 'bird-dog' },
   { slug: 'knee', label: 'Knee', detail: 'Stairs, squats or getting up', image: 'wall-sit' },
   { slug: 'shoulder', label: 'Shoulder', detail: 'Pressing, reaching or overhead', image: 'wall-external-rotation-hold' },
-  { slug: 'hip', label: 'Hip', detail: 'Tight, weak or sore on one side', image: 'side-lying-hip-raise' },
+  { slug: 'hip', label: 'Hip', detail: 'Tight, weak or sore on one side', image: 'banded-crab-walk' },
   { slug: 'neck', label: 'Neck and upper back', detail: 'Desk work, tension or stiffness', image: 'band-pull-apart' },
   { slug: 'return', label: 'No one area', detail: 'I have had time off and want to get back into it', image: 'goblet-squat' },
 ];

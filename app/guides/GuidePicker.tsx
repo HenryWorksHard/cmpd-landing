@@ -112,7 +112,7 @@ export default function GuidePicker({ options }: { options: PickerOption[] }) {
               {chosen.title}, free
             </h1>
             <p className="mt-3 text-lg text-neutral-300">
-              Four exercises from {chosen.program}, our {chosen.weeks}-week program. Where should we send it?
+              Four exercises to get you ready for {chosen.program}, our {chosen.weeks}-week program. Where should we send it?
             </p>
             <div className="mt-6">
               <GuideForm key={chosen.slug} slug={chosen.slug} topic={chosen.topic} />
