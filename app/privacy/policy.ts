@@ -13,7 +13,7 @@
 // Kept here rather than inline in JSX so the same text can be rendered in the
 // app as well without the two drifting apart.
 
-export const LAST_UPDATED = '19 December 2026';
+export const LAST_UPDATED = '25 December 2026';
 
 export type Section = { heading: string; body: string[]; list?: string[] };
 
@@ -45,6 +45,7 @@ export const POLICY: Section[] = [
       'Nutrition data: the meals you log in the app, that is the meal name and its calories, protein, carbs and fat. If you use meal estimates, the meal photo and anything you type about the meal are used once to make the estimate, and we do not keep them.',
       'Account and technical data: your login details, the times you use the app, the device and browser you use, and your IP address.',
       'Payment data: what you bought and when. Card numbers are entered directly into Stripe and never reach us or our systems.',
+      'Free guide sign-ups: your first name, your email address and which guide you asked for. We use them to send you the guide, a short run of follow-up emails about training that area, and after that occasional training tips and offers from CMPD. Every one of those emails has a one-click unsubscribe, and you can choose to keep the tips and stop the offers, or the other way round.',
     ],
   },
   {
@@ -80,7 +81,7 @@ export const POLICY: Section[] = [
     heading: 'Your address and contact details',
     body: [
       'We collect contact details so we can reach you about your program, your account and your payments, and an emergency contact in case something happens during training.',
-      'We use them for that and nothing else. We do not pass your address, phone number or email to any other organisation for their own purposes, and we do not add you to third-party marketing lists. If we send you anything promotional you can unsubscribe from it in one click, and doing so will never affect the service you receive.',
+      'If you are a client, or you asked us for a free guide, we may also email you occasional training tips and offers from CMPD. We do not send those to someone who has only filled in the injury intake form. We do not pass your address, phone number or email to any other organisation for their own purposes, and we do not add you to third-party marketing lists. If we send you anything promotional you can unsubscribe from it in one click, and doing so will never affect the service you receive.',
       'Your emergency contact is used only in an emergency. We do not discuss your health, your program or your account with them in any other circumstance.',
     ],
   },

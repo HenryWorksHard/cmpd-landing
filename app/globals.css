@@ -190,3 +190,22 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .fan-r { transform: translateX(calc(-50% + 190px)) translateY(60px) rotate(7deg); }
 }
 }
+
+/* Printing (the guide PDFs): a fixed layer repeats on every printed page and
+   leaves a band where pages meet, so the Aurora glow sits once, at the top of
+   the first page. */
+@media print {
+  html::before {
+    position: absolute;
+    inset: 0 0 auto 0;
+    /* Exactly one A4 page at the PDF's 80% scale (297mm / 0.8), so the glow
+       neither stops short of the first page nor spills onto the second. */
+    height: 371mm;
+  }
+  /* Clipped gradient text leaves a hairline beside it in a PDF. Flat yellow. */
+  .gradient-text {
+    background: none;
+    -webkit-text-fill-color: #FACC15;
+    color: #FACC15;
+  }
+}
