@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Nav from '../_components/Nav';
-import { getProgram } from '../programs';
-import { guideFor } from '../guides';
+import { getProgram, perSession } from '../programs';
+import { guideFor, shownExercise } from '../guides';
 import { MEDICAL_DISCLAIMER } from '../site';
 import GuidePicker, { type PickerOption } from './GuidePicker';
 
@@ -14,15 +14,14 @@ export const metadata: Metadata = {
   description: 'Pick the area you need help with and get the free starter guide: knee, shoulder, lower back, hip, neck, or getting back into training.',
 };
 
-// Most asked for first. The picture is the guide exercise that shows the area
-// most clearly.
-const AREAS: { slug: string; label: string; detail: string; image: string }[] = [
-  { slug: 'lower-back', label: 'Lower back', detail: 'Stiff, sore or it goes on you', image: 'bird-dog' },
-  { slug: 'knee', label: 'Knee', detail: 'Stairs, squats or getting up', image: 'wall-sit' },
-  { slug: 'shoulder', label: 'Shoulder', detail: 'Pressing, reaching or overhead', image: 'wall-external-rotation-hold' },
-  { slug: 'hip', label: 'Hip', detail: 'Tight, weak or sore on one side', image: 'banded-crab-walk' },
-  { slug: 'neck', label: 'Neck and upper back', detail: 'Desk work, tension or stiffness', image: 'band-pull-apart' },
-  { slug: 'return', label: 'No one area', detail: 'I have had time off and want to get back into it', image: 'goblet-squat' },
+// Most asked for first. The picture is the guide's teaser exercise.
+const AREAS: { slug: string; label: string; detail: string }[] = [
+  { slug: 'lower-back', label: 'Lower back', detail: 'Stiff, sore or it goes on you' },
+  { slug: 'knee', label: 'Knee', detail: 'Stairs, squats or getting up' },
+  { slug: 'shoulder', label: 'Shoulder', detail: 'Pressing, reaching or overhead' },
+  { slug: 'hip', label: 'Hip', detail: 'Tight, weak or sore on one side' },
+  { slug: 'neck', label: 'Neck and upper back', detail: 'Desk work, tension or stiffness' },
+  { slug: 'return', label: 'No one area', detail: 'I have had time off and want to get back into it' },
 ];
 
 export default function GuidesPage() {
@@ -30,7 +29,20 @@ export default function GuidesPage() {
     const program = getProgram(a.slug);
     const guide = guideFor(a.slug);
     if (!program || !guide) return [];
-    return [{ ...a, title: guide.title, topic: guide.topic, program: program.name, weeks: program.weeks, exercises: guide.exercises }];
+    const shown = shownExercise(guide);
+    // Only what the page shows. Anything passed here is in the page's code, so
+    // the locked exercises, sets and reps must not be.
+    return [
+      {
+        ...a,
+        title: guide.title,
+        topic: guide.topic,
+        program: program.name,
+        weeks: program.weeks,
+        session: perSession(program),
+        teaser: { slug: program.id, name: shown.name, image: shown.image },
+      },
+    ];
   });
 
   return (

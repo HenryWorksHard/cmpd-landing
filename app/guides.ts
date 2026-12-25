@@ -50,6 +50,12 @@ export type Guide = {
   headline: string;
   /** One or two sentences under the guide's heading. */
   intro: string;
+  /**
+   * The one exercise shown before sign-up, by its picture. The other three stay
+   * blurred until they leave a name and email. Also the area's picture on
+   * /guides, so no more than one exercise per guide is ever on show.
+   */
+  teaser: string;
   exercises: GuideExercise[];
   /** How often, and for how long, before it is time for more. */
   howOften: string;
@@ -106,6 +112,7 @@ export const GUIDES: Record<string, Guide> = {
     headline: 'Four exercises to start building stronger knees',
     intro:
       'Four exercises to get you ready for Knee Strength. Enough to get the knee working again, not so much that it complains.',
+    teaser: 'wall-sit',
     exercises: [
       {
         name: 'Wall sit',
@@ -168,6 +175,7 @@ export const GUIDES: Record<string, Guide> = {
     headline: 'Four exercises to start building stronger shoulders',
     intro:
       'Four exercises to get you ready for Shoulder Strength. They start with the small muscles that hold the joint together and finish with a light press overhead.',
+    teaser: 'wall-external-rotation-hold',
     exercises: [
       {
         name: 'Wall external rotation hold',
@@ -230,6 +238,7 @@ export const GUIDES: Record<string, Guide> = {
     headline: 'Four exercises to start building a stronger lower back',
     intro:
       'Four exercises to get you ready for Lower Back Strength. They build the endurance that lets your trunk hold still under load, which is what a back needs before any heavy lifting.',
+    teaser: 'bird-dog',
     exercises: [
       {
         name: 'Curl-up',
@@ -281,6 +290,7 @@ export const GUIDES: Record<string, Guide> = {
     headline: 'Four exercises to start building stronger hips',
     intro:
       'Four exercises to get you ready for Hip & Glute Strength. Two on your feet and two on the floor, so your hips get strong and learn to hold you steady.',
+    teaser: 'banded-crab-walk',
     exercises: [
       {
         name: 'Single-leg deadlift',
@@ -321,6 +331,7 @@ export const GUIDES: Record<string, Guide> = {
     headline: 'Four exercises for a stronger neck and upper back',
     intro:
       'Four exercises to get you ready for Neck & Upper Back Strength. Gentle, direct work for the muscles that hold your head and shoulder blades where they belong.',
+    teaser: 'band-pull-apart',
     exercises: [
       {
         name: 'Chin nod',
@@ -383,6 +394,7 @@ export const GUIDES: Record<string, Guide> = {
     headline: 'Four exercises to start your comeback the right way',
     intro:
       'Four exercises to get you ready for Return to Training. They will feel too easy. That is the point: your strength comes back faster than your tendons and joints adapt, and that gap is where comebacks go wrong.',
+    teaser: 'goblet-squat',
     exercises: [
       {
         name: 'Goblet squat',
@@ -438,5 +450,8 @@ export const GUIDES: Record<string, Guide> = {
       'These four are the start, not the whole thing. The hard part of a comeback is not starting, it is pacing the next twelve weeks so you are still going in week ten. Return to Training does that for you: full body from day one, with load and volume stepping up on a schedule rather than on how good you feel that morning, every session laid out in the CMPD app.',
   },
 };
+
+/** The one exercise anyone can see before signing up. */
+export const shownExercise = (g: Guide) => g.exercises.find((e) => e.image === g.teaser) ?? g.exercises[0];
 
 export const guideFor = (id: string): Guide | null => GUIDES[id] ?? null;
